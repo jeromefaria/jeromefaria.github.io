@@ -71,6 +71,8 @@
   },
   "homepage": "https://jeromefaria.com",
   "overrides": {
+    "cross-spawn": "^7.1.0",
+    "terser": "^5.51.3",
     "tmp": "^0.2.4",
     "unhead": "^2.1.13"
   },
