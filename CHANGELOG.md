@@ -36,6 +36,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Build & CI
 
+- **deps-dev:** Bump stylelint-order from 8.1.3 to 9.0.0 ([#635](https://github.com/jeromefaria/jeromefaria.github.io/pull/635))
 - **deps:** Bump the npm-minor-patch group with 14 updates ([#634](https://github.com/jeromefaria/jeromefaria.github.io/pull/634))
 - **deps-dev:** Bump the worker-minor-patch group ([#633](https://github.com/jeromefaria/jeromefaria.github.io/pull/633))
 - **deps:** Bump the github-actions group with 2 updates ([#632](https://github.com/jeromefaria/jeromefaria.github.io/pull/632))
