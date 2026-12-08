@@ -36,6 +36,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Build & CI
 
+- **deps:** Bump the npm-minor-patch group with 14 updates ([#640](https://github.com/jeromefaria/jeromefaria.github.io/pull/640))
 - **deps-dev:** Bump the worker-minor-patch group ([#639](https://github.com/jeromefaria/jeromefaria.github.io/pull/639))
 - **deps:** Bump actions/setup-node ([#638](https://github.com/jeromefaria/jeromefaria.github.io/pull/638))
 - **deps:** Override cross-spawn and terser to patched versions ([#637](https://github.com/jeromefaria/jeromefaria.github.io/pull/637))
