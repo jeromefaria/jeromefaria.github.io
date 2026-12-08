@@ -10,9 +10,6 @@ import type { RenderBlock } from '@/utils/newsletterBlocks';
 defineProps<{ block: RenderBlock }>();
 
 const playing = ref(false);
-
-const ctaAttrs = (href: string) =>
-  href.startsWith('/') ? { to: href } : { href, target: '_blank', rel: 'noopener noreferrer' };
 </script>
 
 <template>
@@ -121,13 +118,22 @@ const ctaAttrs = (href: string) =>
     v-else-if="block.kind === 'cta'"
     class="newsletter-issue__cta-block"
   >
-    <component
-      :is="block.href.startsWith('/') ? RouterLink : 'a'"
-      v-bind="ctaAttrs(block.href)"
+    <RouterLink
+      v-if="block.href.startsWith('/')"
+      :to="block.href"
       class="newsletter-issue__cta"
     >
       {{ block.label }}
-    </component>
+    </RouterLink>
+    <a
+      v-else
+      :href="block.href"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="newsletter-issue__cta"
+    >
+      {{ block.label }}
+    </a>
   </div>
 
   <NewsletterFeature

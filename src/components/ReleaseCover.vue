@@ -21,8 +21,8 @@ const wrapperClass = computed(() => ({
 </script>
 
 <template>
-  <component
-    :is="href ? ExternalLink : 'div'"
+  <ExternalLink
+    v-if="href"
     :href="href"
     :class="wrapperClass"
   >
@@ -32,5 +32,16 @@ const wrapperClass = computed(() => ({
       sizes="(min-width: 768px) 200px, 90vw"
       @error="$emit('error')"
     />
-  </component>
+  </ExternalLink>
+  <div
+    v-else
+    :class="wrapperClass"
+  >
+    <ResponsivePicture
+      :src="src"
+      :alt="alt"
+      sizes="(min-width: 768px) 200px, 90vw"
+      @error="$emit('error')"
+    />
+  </div>
 </template>
