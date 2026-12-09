@@ -103,7 +103,7 @@ const videoBlock = (block, opts) =>
     block.label ? label(block.label) : '',
     `<a href="${hrefValue(block.href)}" style="text-decoration:none;">${image(block.poster, block.alt, opts)}</a>`,
     block.caption ? caption(block.caption) : '',
-    cta('View', block.href),
+    cta('Watch', block.href),
   ].join(''));
 
 const ctaBlock = block => blockCell(`<div style="text-align:center;">${button(block.label, block.href)}</div>`);
@@ -144,7 +144,7 @@ const worksBlock = (block, opts) => {
         : '') +
       (block.hideMeta ? '' : metaGrid(fields)) +
       (block.note ? paragraph(block.note) : '') +
-      cta('View', url),
+      cta('Listen', url),
   );
 };
 
@@ -171,7 +171,7 @@ const liveBlock = (block, opts) => {
       (hero ? image(hero, title, opts) + creditLine(eventPhotoCredit(cover, poster)) : '') +
       (block.hideMeta ? '' : metaGrid(fields)) +
       (block.note ? paragraph(block.note) : '') +
-      cta('View', url),
+      cta('Details', url),
   );
 };
 
@@ -186,7 +186,7 @@ const writingBlock = (block, opts) => {
     label('Writing') +
       heading(essay.title, url) +
       (description ? paragraph(description) : '') +
-      cta('View', url),
+      cta('Read', url),
   );
 };
 

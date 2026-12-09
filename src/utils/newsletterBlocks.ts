@@ -64,7 +64,7 @@ const worksFeature = (ref: string, note?: string, hideMeta?: boolean): FeatureBl
     credit: release.coverImage ? releasePhotoCredit(release.credits) : null,
     meta: hideMeta ? [] : releaseMeta(release),
     note: noteHtml(note),
-    cta: 'View',
+    cta: 'Listen',
   };
 };
 
@@ -91,7 +91,7 @@ const liveFeature = (ref: string, note?: string, hideMeta?: boolean): FeatureBlo
     credit: eventPhotoCredit(cover, poster),
     meta: hideMeta ? [] : eventMeta(event),
     note: noteHtml(note),
-    cta: 'View',
+    cta: 'Details',
   };
 };
 
@@ -108,7 +108,7 @@ const writingFeature = (ref: string, note?: string): FeatureBlock | null => {
     credit: null,
     meta: [],
     note: noteHtml(note ?? essay.tagline),
-    cta: 'View',
+    cta: 'Read',
   };
 };
 

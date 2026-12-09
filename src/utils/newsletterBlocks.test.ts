@@ -113,7 +113,7 @@ describe('resolveIssueBlocks', () => {
         { label: 'Catalog', value: 'CAT001' },
       ],
       note: 'Out now.',
-      cta: 'View',
+      cta: 'Listen',
     });
   });
 
@@ -138,7 +138,7 @@ describe('resolveIssueBlocks', () => {
       title: 'Cover Image Show',
       image: '/cover-img.jpg',
       note: 'In town.',
-      cta: 'View',
+      cta: 'Details',
     });
   });
 
@@ -150,7 +150,7 @@ describe('resolveIssueBlocks', () => {
 
   it('uses a writing note when given, else the tagline, else null', () => {
     expect(resolve({ type: 'writing', ref: 'with-tagline', note: 'My note.' })).toMatchObject({ note: 'My note.' });
-    expect(resolve({ type: 'writing', ref: 'with-tagline' })).toMatchObject({ note: 'A tagline', label: 'Writing', cta: 'View' });
+    expect(resolve({ type: 'writing', ref: 'with-tagline' })).toMatchObject({ note: 'A tagline', label: 'Writing', cta: 'Read' });
     expect(resolve({ type: 'writing', ref: 'no-tagline' })).toMatchObject({ note: null });
   });
 
