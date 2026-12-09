@@ -7,6 +7,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Newsletter
 
+- Newsletter block rendering — type-aware CTAs and per-run headers ([#643](https://github.com/jeromefaria/jeromefaria.github.io/pull/643))
 - Surface wrangler's real D1 error, not the config warning ([#642](https://github.com/jeromefaria/jeromefaria.github.io/pull/642))
 - **generate:** Cover the OG social-card builders ([#613](https://github.com/jeromefaria/jeromefaria.github.io/pull/613))
 - Sync public docs with current code ([#597](https://github.com/jeromefaria/jeromefaria.github.io/pull/597))
