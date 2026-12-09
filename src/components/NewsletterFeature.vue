@@ -9,7 +9,10 @@ defineProps<{ block: FeatureBlock }>();
 
 <template>
   <section class="newsletter-issue__feature">
-    <p class="newsletter-issue__label">
+    <p
+      v-if="block.label"
+      class="newsletter-issue__label"
+    >
       {{ block.label }}
     </p>
     <h2 class="newsletter-issue__title">

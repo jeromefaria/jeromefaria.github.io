@@ -133,5 +133,18 @@ const resolveBlock = (block: IssueBlock): RenderBlock | null => {
   }
 };
 
-export const resolveIssueBlocks = (blocks: IssueBlock[]): RenderBlock[] =>
-  blocks.map(resolveBlock).filter((block): block is RenderBlock => block !== null);
+export const resolveIssueBlocks = (blocks: IssueBlock[]): RenderBlock[] => {
+  const resolved = blocks.map(resolveBlock).filter((block): block is RenderBlock => block !== null);
+
+  let previousSection: string | null = null;
+
+  for (const block of resolved) {
+    const section = block.kind === 'feature' ? block.label : null;
+
+    if (block.kind === 'feature' && section === previousSection) block.label = '';
+
+    previousSection = section;
+  }
+
+  return resolved;
+};

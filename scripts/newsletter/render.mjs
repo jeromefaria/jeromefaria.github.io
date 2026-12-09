@@ -119,7 +119,7 @@ const quoteBlock = block => {
   );
 };
 
-const worksBlock = (block, opts) => {
+const worksBlock = (block, opts, showLabel) => {
   const release = releaseById.get(block.ref);
   if (!release) return '';
 
@@ -137,7 +137,7 @@ const worksBlock = (block, opts) => {
   const url = `${opts.origin}/works/${release.id}`;
 
   return blockCell(
-    label('Works') +
+    (showLabel ? label('Works') : '') +
       heading(release.title, url) +
       (release.coverImage
         ? image(release.coverImage, release.title, opts) + creditLine(releasePhotoCredit(release.credits))
@@ -150,7 +150,7 @@ const worksBlock = (block, opts) => {
 
 const pickCover = list => list?.find(item => item.cover) ?? list?.[0];
 
-const liveBlock = (block, opts) => {
+const liveBlock = (block, opts, showLabel) => {
   const event = liveEvents.find(entry => entry.id === block.ref);
   if (!event) return '';
 
@@ -166,7 +166,7 @@ const liveBlock = (block, opts) => {
   const url = `${opts.origin}/live/${event.id}`;
 
   return blockCell(
-    label('Live') +
+    (showLabel ? label('Live') : '') +
       heading(title, url) +
       (hero ? image(hero, title, opts) + creditLine(eventPhotoCredit(cover, poster)) : '') +
       (block.hideMeta ? '' : metaGrid(fields)) +
@@ -175,7 +175,7 @@ const liveBlock = (block, opts) => {
   );
 };
 
-const writingBlock = (block, opts) => {
+const writingBlock = (block, opts, showLabel) => {
   const essay = essayBySlug(block.ref);
   if (!essay) return '';
 
@@ -183,22 +183,29 @@ const writingBlock = (block, opts) => {
   const description = block.note ?? essay.tagline;
 
   return blockCell(
-    label('Writing') +
+    (showLabel ? label('Writing') : '') +
       heading(essay.title, url) +
       (description ? paragraph(description) : '') +
       cta('Read', url),
   );
 };
 
-const renderBlock = (block, opts) => {
+const sectionLabel = block => {
+  if (block.type === 'works') return 'Works';
+  if (block.type === 'live') return 'Live';
+  if (block.type === 'writing') return 'Writing';
+  return null;
+};
+
+const renderBlock = (block, opts, showLabel) => {
   if (block.type === 'prose') return proseBlock(block);
   if (block.type === 'image') return imageBlock(block, opts);
   if (block.type === 'video') return videoBlock(block, opts);
-  if (block.type === 'works') return worksBlock(block, opts);
-  if (block.type === 'live') return liveBlock(block, opts);
+  if (block.type === 'works') return worksBlock(block, opts, showLabel);
+  if (block.type === 'live') return liveBlock(block, opts, showLabel);
   if (block.type === 'quote') return quoteBlock(block);
   if (block.type === 'cta') return ctaBlock(block);
-  return writingBlock(block, opts);
+  return writingBlock(block, opts, showLabel);
 };
 
 const masthead = (issue, opts) => {
@@ -238,7 +245,19 @@ const footer = opts => {
 const blockDivider = `<tr><td style="border-top:1px solid ${L.borderSubtle};padding:0 0 20px;font-size:0;line-height:0;">&nbsp;</td></tr>`;
 
 export const renderIssueEmail = (issue, opts) => {
-  const rendered = issue.blocks.map(block => renderBlock(block, opts)).filter(Boolean);
+  const rendered = [];
+  let previousSection = null;
+
+  for (const block of issue.blocks) {
+    const section = sectionLabel(block);
+    const html = renderBlock(block, opts, section !== previousSection);
+
+    if (html) {
+      rendered.push(html);
+      previousSection = section;
+    }
+  }
+
   const blocks = rendered.length > 1
     ? rendered.slice(0, -1).join(blockDivider) + rendered.at(-1)
     : rendered.join('');

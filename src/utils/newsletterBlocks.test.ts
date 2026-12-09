@@ -169,4 +169,24 @@ describe('resolveIssueBlocks', () => {
 
     expect(resolveIssueBlocks(blocks)).toEqual([{ kind: 'prose', html: '<p>kept</p>' }]);
   });
+
+  it('shows a section label only on the first card of a consecutive run', () => {
+    const blocks: IssueBlock[] = [
+      { type: 'works', ref: 'music-full' },
+      { type: 'works', ref: 'music-bare' },
+      { type: 'prose', markdown: 'break' },
+      { type: 'works', ref: 'music-full' },
+      { type: 'writing', ref: 'with-tagline' },
+      { type: 'writing', ref: 'no-tagline' },
+    ];
+
+    expect(resolveIssueBlocks(blocks).map(block => ('label' in block ? block.label : block.kind))).toEqual([
+      'Works',
+      '',
+      'prose',
+      'Works',
+      'Writing',
+      '',
+    ]);
+  });
 });
