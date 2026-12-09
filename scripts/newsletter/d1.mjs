@@ -18,8 +18,21 @@ export const escapeSql = value => String(value).replace(/'/g, "''");
 
 export const isEmail = value => /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(value);
 
+const parseJson = value => {
+  try {
+    return JSON.parse(String(value ?? ''));
+  } catch {
+    return null;
+  }
+};
+
+export const d1ErrorText = error =>
+  parseJson(error.stdout)?.error?.text?.trim() ||
+  String(error.stderr ?? '').trim() ||
+  String(error.message ?? '').trim();
+
 export const exitOnD1Error = error => {
   console.error('\n  Could not reach D1 — is wrangler authenticated and the `newsletter` database provisioned?');
-  console.error(`  ${(error.stderr || error.message).toString().trim()}\n`);
+  console.error(`  ${d1ErrorText(error)}\n`);
   process.exit(1);
 };
