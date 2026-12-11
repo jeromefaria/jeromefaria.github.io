@@ -28,5 +28,17 @@ export const mixingAndMastering: WorksSection = {
         released: '2012',
       },
     },
+    {
+      id: 'master-darkness-under-the-trees',
+      title: 'The Darkness Under the Trees / Rung Past Unending Glimmer',
+      externalUrl: 'https://casaamarela.bandcamp.com/album/the-darkness-under-the-trees-rung-past-unending-glimmer',
+      meta: {
+        kind: 'engineering',
+        roles: ['mastering'],
+        artist: { name: 'Marie Dior' },
+        editions: [{ label: 'colectivo-casa-amarela', catalog: 'CCA#049' }],
+        released: '2026',
+      },
+    },
   ],
 };

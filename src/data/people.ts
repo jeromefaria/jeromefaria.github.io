@@ -39,6 +39,7 @@ export const people: PeopleRegistry = {
   'lovid': { name: 'LoVid', url: 'https://lovid.org/' },
   'mafalda-melim': { name: 'Mafalda Melim', url: 'https://www.instagram.com/mafaldappm/' },
   'manuel-mota': { name: 'Manuel Mota', url: 'https://manuelmota.bandcamp.com/' },
+  'marie-dior': { name: 'Marie Dior', url: 'https://ra.co/dj/mariedior' },
   'mario-andre-pereira': { name: 'Mário André Pereira' },
   'mario-klingemann': { name: 'Mario Klingemann', url: 'https://quasimondo.com/' },
   'marius-watz': { name: 'Marius Watz', url: 'https://mariuswatz.com/' },
