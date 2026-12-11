@@ -22,6 +22,10 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 - **epk:** Add a biography & timeline dossier download ([#611](https://github.com/jeromefaria/jeromefaria.github.io/pull/611))
 
+### Content
+
+- Add Marie Dior mastering credit (via people registry) ([#644](https://github.com/jeromefaria/jeromefaria.github.io/pull/644))
+
 ### Fixes
 
 - **seo:** Emit a full, clean description on every MusicEvent ([#595](https://github.com/jeromefaria/jeromefaria.github.io/pull/595))
