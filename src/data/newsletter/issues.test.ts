@@ -6,8 +6,9 @@ import type { NewsletterIssue } from './types';
 const issue = (id: string, date: string): NewsletterIssue => ({ id, date, subject: id, blocks: [] });
 
 describe('newsletter issues registry', () => {
-  it('starts empty until the first issue is published', () => {
-    expect(newsletterIssues).toEqual([]);
+  it('exposes the published issues by id', () => {
+    expect(newsletterIssues.length).toBeGreaterThan(0);
+    expect(issueById('straight-line')?.subject).toBe('Draw a Straight Line and Follow It');
     expect(issueById('anything')).toBeUndefined();
   });
 
