@@ -8,6 +8,13 @@ const events = liveEvents;
 
 describe('liveData posters', () => {
   const POSTERS: Record<string, { src: string; alt: string; artist?: { name: string; url?: string } }[]> = {
+    'cosmos-campolide-2026': [
+      {
+        src: '/images/live/cosmos-campolide-2026-poster-001.jpg',
+        artist: { name: 'Colectivo Casa Amarela' },
+        alt: 'Cosmos Campolide poster — 17 December 2026, 19:00: Marie Dior, Jerome Faria and Aires (DJ set), Lisbon',
+      },
+    ],
     'jejum-45': [
       {
         src: '/images/live/jejum-45-poster-001.jpg',
@@ -107,7 +114,7 @@ describe('liveData year grouping (derived)', () => {
     '2022': ['amess-teatro-baltazar-dias', 'amess-museu-franco', 'jejum-11'],
     '2024': ['cca-no-desterro-august', 'cca-no-desterro'],
     '2025': ['showcase-casa-amarela', 'fim-de-emissao-45'],
-    '2026': ['jejum-45', 'festival-multiplo-2026'],
+    '2026': ['cosmos-campolide-2026', 'jejum-45', 'festival-multiplo-2026'],
   };
 
   it('derives the same years, newest first', () => {

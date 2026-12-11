@@ -2,6 +2,26 @@ import type { RawLiveEvent } from '@/types/live';
 
 export const recentEvents: RawLiveEvent[] = [
   {
+    id: 'cosmos-campolide-2026',
+    title: { en: 'Performance at Cosmos', pt: 'Actuação no Cosmos' },
+    titleUrl: 'https://www.instagram.com/p/Dg0oJNAl-jr/',
+    date: '2026-12-17',
+    venue: { name: 'Cosmos Campolide', url: 'https://ra.co/clubs/205873', city: 'Lisbon', country: 'Portugal' },
+    setup: { kind: 'solo' },
+    bill: [
+      { text: 'Marie Dior' },
+      { text: 'Aires', suffix: '(DJ set)' },
+    ],
+    presentedBy: ['colectivo-casa-amarela'],
+    posters: [
+      {
+        src: '/images/live/cosmos-campolide-2026-poster-001.jpg',
+        artist: { name: 'Colectivo Casa Amarela' },
+        alt: { en: 'Cosmos Campolide poster — 17 December 2026, 19:00: Marie Dior, Jerome Faria and Aires (DJ set), Lisbon', pt: 'Cartaz do Cosmos Campolide — 17 de Dezembro de 2026, 19:00: Marie Dior, Jerome Faria e Aires (DJ set), Lisboa' },
+      },
+    ],
+  },
+  {
     id: 'jejum-45',
     eventType: ['series'],
     title: 'Jejum #45 — Sleeping Night',
