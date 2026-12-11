@@ -5,6 +5,7 @@ import { RouterLink } from 'vue-router';
 import { useLocale } from '@/i18n/useLocale';
 import type { Release } from '@/types';
 import { hasExternalUrl } from '@/types';
+import { creditUrl } from '@/utils/people';
 import { releasePath } from '@/utils/releasePermalink';
 
 import ExternalLink from './ExternalLink.vue';
@@ -13,6 +14,7 @@ import ReleaseMeta from './ReleaseMeta.vue';
 const props = defineProps<{ release: Release }>();
 
 const artist = computed(() => (props.release.meta.kind === 'engineering' ? props.release.meta.artist : undefined));
+const artistHref = computed(() => (artist.value ? creditUrl(artist.value) : undefined));
 
 const { toLocalePath } = useLocale();
 
@@ -25,8 +27,8 @@ const href = computed(() => props.release.externalUrl ?? toLocalePath(releasePat
     <div class="release-details">
       <p>
         <strong>
-          <template v-if="artist?.url"><a
-            :href="artist.url"
+          <template v-if="artist && artistHref"><a
+            :href="artistHref"
             target="_blank"
             rel="noopener noreferrer"
           >{{ artist.name }}</a> — </template>
