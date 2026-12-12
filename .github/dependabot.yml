@@ -30,6 +30,15 @@ updates:
       # below so the repo crosses to 7 together, once vue-tsc supports it.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+      # vite-ssg stays on 28.x. The 29 major moves to @unhead/vue 3, whose head
+      # tag-sorting reorders the built <head>: it deprioritises the inlined Inter
+      # font preload (FOUT) and emits the bundle stylesheet before the inline
+      # critical <style>, inverting the CSS cascade so the critical subset wins
+      # and computed colours drift — breaking axe link-in-text-block, visual
+      # regression and CLS. Parked after #641/#647; revisit only with a dedicated
+      # head-order rework (or if a later vite-ssg restores index.html head order).
+      - dependency-name: "vite-ssg"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "npm"
     directory: "/worker"
