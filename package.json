@@ -73,8 +73,7 @@
   "overrides": {
     "cross-spawn": "^7.1.0",
     "terser": "^5.51.3",
-    "tmp": "^0.2.4",
-    "unhead": "^2.1.13"
+    "tmp": "^0.2.4"
   },
   "dependencies": {
     "marked": "^18.4.0",
@@ -118,7 +117,7 @@
     "typescript": "^5.9.3",
     "vite": "^8.4.1",
     "vite-plugin-image-optimizer": "^2.0.3",
-    "vite-ssg": "^28.3.0",
+    "vite-ssg": "^29.0.0",
     "vitest": "^5.0.0",
     "vue-tsc": "^3.4.0"
   }
