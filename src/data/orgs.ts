@@ -20,7 +20,7 @@ export const orgs: OrgRegistry = {
   'madeira-dig': { name: 'Madeira Dig', url: 'https://digitalinberlin.eu/', pt: { gender: 'm' } },
   'migractions': { name: 'Festival MigrActions', pt: { gender: 'm' } },
   'mimi-records': { name: 'MiMi Records', url: 'https://mimirecords.bandcamp.com/' },
-  'nariz-entupido': { name: 'Nariz Entupido', url: 'https://linktr.ee/narizentupido' },
+  'nariz-entupido': { name: 'Nariz Entupido', url: 'https://linktr.ee/narizentupido', pt: { gender: 'f' } },
   'niko': { name: 'NIkO', url: 'https://soundcloud.com/edition-niko' },
   'olhares-de-outono': { name: 'Olhares de Outono', pt: { gender: 'm' } },
   'out-ra': { name: 'OUT.RA', url: 'https://outra.pt/', pt: { gender: 'f' } },

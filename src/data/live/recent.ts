@@ -200,7 +200,7 @@ export const recentEvents: RawLiveEvent[] = [
       { text: 'Ai Feith', url: 'https://aifeith.bandcamp.com/' },
       { text: 'W.T.V.R' },
     ],
-    presentedBy: ['colectivo-casa-amarela'],
+    presentedBy: ['nariz-entupido'],
     images: [
       {
         src: '/images/live/fim-de-emissao-45-001.jpg',
