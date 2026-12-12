@@ -30,6 +30,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Fixes
 
+- Fix Fim de Emissão #45 presenter and Jejum #45 poster credit ([#651](https://github.com/jeromefaria/jeromefaria.github.io/pull/651))
 - **seo:** Emit a full, clean description on every MusicEvent ([#595](https://github.com/jeromefaria/jeromefaria.github.io/pull/595))
 
 ### Refactors
