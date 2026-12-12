@@ -1,4 +1,4 @@
-import { useHead } from '@unhead/vue';
+import { type Link, type Meta, useHead } from '@unhead/vue';
 import { useRoute } from 'vue-router';
 
 import { siteConfig } from '@/data/navigation';
@@ -49,9 +49,7 @@ interface ResolvedHead {
 const hasLocaleAlternates = (head: ResolvedHead): boolean =>
   i18nEnabled && !head.noIndex && !head.englishOnly;
 
-type MetaTag = { name?: string; property?: string; content: string };
-
-const preloadImageLink = ({ href, media }: HeroPreload): Record<string, string> => ({
+const preloadImageLink = ({ href, media }: HeroPreload): Link => ({
   rel: 'preload',
   as: 'image',
   type: 'image/webp',
@@ -60,8 +58,8 @@ const preloadImageLink = ({ href, media }: HeroPreload): Record<string, string> 
   fetchpriority: 'high',
 });
 
-const buildMeta = (head: ResolvedHead): MetaTag[] => {
-  const meta: MetaTag[] = [
+const buildMeta = (head: ResolvedHead): Meta[] => {
+  const meta: Meta[] = [
     { name: 'description', content: head.description },
     { property: 'og:title', content: head.fullTitle },
     { property: 'og:description', content: head.description },
@@ -101,8 +99,8 @@ const buildMeta = (head: ResolvedHead): MetaTag[] => {
   return meta;
 };
 
-const buildLinks = (head: ResolvedHead): Record<string, string>[] => {
-  const link: Record<string, string>[] = [{ rel: 'canonical', href: head.canonicalUrl }];
+const buildLinks = (head: ResolvedHead): Link[] => {
+  const link: Link[] = [{ rel: 'canonical', href: head.canonicalUrl }];
 
   if (hasLocaleAlternates(head)) {
     const basePath = stripLocale(head.path);

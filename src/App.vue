@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useHead } from '@unhead/vue';
 import { computed, defineAsyncComponent, nextTick, onMounted } from 'vue';
 import { RouterView } from 'vue-router';
 
@@ -12,12 +13,25 @@ import { usePlayer } from '@/composables/usePlayer';
 import { usePlayerHotkeys } from '@/composables/usePlayerHotkeys';
 import { initTheme, refreshTheme } from '@/composables/useTheme';
 import { useTransitionRecovery } from '@/composables/useTransitionRecovery';
+import { criticalStyles } from '@/criticalStyles';
 import { useT } from '@/i18n/useT';
 
 const CommandPalette = defineAsyncComponent(() => import('@/components/CommandPalette.vue'));
 const KeyboardHelp = defineAsyncComponent(() => import('@/components/KeyboardHelp.vue'));
 const PlayerBar = defineAsyncComponent(() => import('@/components/PlayerBar.vue'));
 const PlayerScreen = defineAsyncComponent(() => import('@/components/PlayerScreen.vue'));
+
+// eslint-disable-next-line local/no-comments -- security + head-sort footgun
+// These three tags live here, not in index.html, each with an explicit tagPriority because unhead 3's capo sort otherwise reorders them in breaking ways (a static index.html tag can't carry a priority). The CSP meta is the only lever GitHub Pages gives (script-src needs 'unsafe-inline' for the pre-paint theme script); unhead would demote <meta http-equiv> below the async module script, weakening it. The critical <style> must precede the bundle stylesheet so the bundle wins the cascade and the above-fold layout paints inline (no CLS). The inter-400 preload must not be demoted: without an early font fetch the fallback paints first and text-heavy pages reflow when Inter swaps in (a real CLS regression, seen on /about). Keys stop unhead re-appending client-side duplicates after the bundle.
+useHead({
+  meta: [{
+    'http-equiv': 'content-security-policy',
+    content: "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; media-src 'self' https:; connect-src 'self' https://contact.jeromefaria.workers.dev https://challenges.cloudflare.com; frame-src https://bandcamp.com https://challenges.cloudflare.com https://www.youtube-nocookie.com https://player.vimeo.com; object-src 'none'; base-uri 'self'; form-action 'self'",
+    tagPriority: 'critical',
+  }],
+  link: [{ rel: 'preload', href: '/fonts/inter-400.woff2', as: 'font', type: 'font/woff2', crossorigin: 'anonymous', tagPriority: 'critical', key: 'preload-inter-400' }],
+  style: [{ innerHTML: criticalStyles, tagPriority: 'critical', key: 'critical-css' }],
+});
 
 const { expanded: playerExpanded } = usePlayer();
 
