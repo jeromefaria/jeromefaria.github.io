@@ -18,7 +18,7 @@ describe('liveData posters', () => {
     'jejum-45': [
       {
         src: '/images/live/jejum-45-poster-001.jpg',
-        artist: { name: 'Colectivo Casa Amarela' },
+        artist: { name: 'Multa', url: 'https://multa0000.com/' },
         alt: 'Jejum #45 poster — Colectivo Casa Amarela at Fábrica da Criatividade, Castelo Branco, 19–20 September 2026, with Guilherme Rodrigues, Zé Maria Carreira, Gweynn, Jerome Faria, Living Room DJs, Peak Bleak and Soria',
       },
     ],
