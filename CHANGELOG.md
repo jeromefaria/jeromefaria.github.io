@@ -84,6 +84,10 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 - **dependabot:** Ignore vite-ssg major bumps ([#648](https://github.com/jeromefaria/jeromefaria.github.io/pull/648))
 
+### Other
+
+- Land vite-ssg 29 (unhead 3) via a head rework ([#652](https://github.com/jeromefaria/jeromefaria.github.io/pull/652))
+
 ## 2026.10.3 — Search Console & accessibility hardening — 2026-10-20
 
 
