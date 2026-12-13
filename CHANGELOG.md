@@ -15,6 +15,10 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 - **visual:** Refresh privacy baseline for the newsletter disclosure sentence ([#596](https://github.com/jeromefaria/jeromefaria.github.io/pull/596))
 - **privacy:** Disclose owner notification on confirm/unsubscribe ([#594](https://github.com/jeromefaria/jeromefaria.github.io/pull/594))
 
+### Live
+
+- **live:** Derive live-description goldens from source via snapshots ([#654](https://github.com/jeromefaria/jeromefaria.github.io/pull/654))
+
 ### Audio player
 
 - Correct the generator path in the audio manifest header ([#599](https://github.com/jeromefaria/jeromefaria.github.io/pull/599))
