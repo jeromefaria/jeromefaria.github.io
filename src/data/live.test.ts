@@ -134,3 +134,11 @@ describe('liveData year grouping (derived)', () => {
     expect(grouped).toBe(liveEvents.length);
   });
 });
+
+describe('liveData ids', () => {
+  it('gives every event a unique id', () => {
+    const ids = liveEvents.map(event => event.id);
+
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
