@@ -49,6 +49,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Build & CI
 
+- **deps-dev:** Bump the worker-minor-patch group ([#656](https://github.com/jeromefaria/jeromefaria.github.io/pull/656))
 - **deps:** Bump the npm-minor-patch group across 1 directory with 15 updates ([#655](https://github.com/jeromefaria/jeromefaria.github.io/pull/655))
 - **deps-dev:** Bump the worker-minor-patch group across 1 directory with 2 updates ([#649](https://github.com/jeromefaria/jeromefaria.github.io/pull/649))
 - **deps:** Bump the github-actions group with 2 updates ([#653](https://github.com/jeromefaria/jeromefaria.github.io/pull/653))
