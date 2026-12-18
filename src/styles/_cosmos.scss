@@ -3,23 +3,16 @@
 body:has(.cosmos) {
   overflow: hidden;
 
-  .masthead,
-  footer {
-    position: fixed;
-    right: 0;
-    left: 0;
-    z-index: $z-masthead;
+  .masthead {
     background: transparent;
-    border: none;
     transition: opacity $transition-base ease;
   }
 
-  .masthead {
-    top: 0;
-  }
-
   footer {
-    bottom: 0;
+    position: relative;
+    z-index: $z-masthead;
+    background: transparent;
+    transition: opacity $transition-base ease;
   }
 }
 
