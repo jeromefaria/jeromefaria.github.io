@@ -1,0 +1,49 @@
+@use "variables" as *;
+
+body:has(.cosmos) {
+  overflow: hidden;
+
+  .masthead,
+  footer {
+    position: fixed;
+    right: 0;
+    left: 0;
+    z-index: $z-masthead;
+    background: transparent;
+    border: none;
+    transition: opacity $transition-base ease;
+  }
+
+  .masthead {
+    top: 0;
+  }
+
+  footer {
+    bottom: 0;
+  }
+}
+
+body.cosmos-chrome-idle {
+  .masthead,
+  footer {
+    pointer-events: none;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.cosmos) {
+    .masthead,
+    footer {
+      transition: none;
+    }
+  }
+
+  body.cosmos-chrome-idle {
+    .masthead,
+    footer {
+      pointer-events: auto;
+      opacity: 1;
+    }
+  }
+}

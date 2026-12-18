@@ -19,8 +19,7 @@ main {
   }
 }
 
-main:has(.home),
-main:has(.cosmos) {
+main:has(.home) {
   display: flex;
   flex-direction: column;
   padding: 0;
@@ -36,8 +35,7 @@ main:has(.cosmos) {
   }
 }
 
-body:has(.home),
-body:has(.cosmos) {
+body:has(.home) {
   overflow: hidden;
 }
 

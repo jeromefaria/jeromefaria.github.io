@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router';
 import CosmosVisualiser from '@/components/CosmosVisualiser.vue';
 import NotFound from '@/components/NotFound.vue';
 import ResponsivePicture from '@/components/ResponsivePicture.vue';
+import { useChromeAutoHide } from '@/composables/useChromeAutoHide';
 import { useCosmosSeed } from '@/composables/useCosmosSeed';
 import { usePageHead } from '@/composables/usePageHead';
 import { siteConfig } from '@/data/navigation';
@@ -16,6 +17,8 @@ const route = useRoute();
 const { current } = useLocalized();
 const seed = useCosmosSeed();
 const release = findRelease('cosmos');
+
+useChromeAutoHide();
 
 if (release) {
   const head = releaseHead(release, current.value);
@@ -32,37 +35,35 @@ if (release) {
   <NotFound v-if="!release" />
   <div
     v-else
-    class="container-wide"
+    class="cosmos"
   >
-    <div class="cosmos">
-      <CosmosVisualiser
-        class="cosmos__visual"
-        :seed="seed"
-      >
-        <template #fallback>
-          <ResponsivePicture
-            v-if="hasCoverImage(release)"
-            class="cosmos__cover"
-            :src="release.coverImage"
-            :alt="release.title"
-          />
-        </template>
-      </CosmosVisualiser>
-    </div>
+    <CosmosVisualiser
+      class="cosmos__visual"
+      :seed="seed"
+    >
+      <template #fallback>
+        <ResponsivePicture
+          v-if="hasCoverImage(release)"
+          class="cosmos__cover"
+          :src="release.coverImage"
+          :alt="release.title"
+        />
+      </template>
+    </CosmosVisualiser>
   </div>
 </template>
 
 <style scoped lang="scss">
 .cosmos {
-  display: flex;
-  flex: 1;
-  min-height: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
   background: #0a0630;
 }
 
 .cosmos__visual {
-  flex: 1;
-  min-height: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .cosmos__cover {

@@ -118,6 +118,23 @@ describe('useCosmosVisualiser', () => {
     expect(requestFrame).not.toHaveBeenCalled();
   });
 
+  it('redraws a static frame on resize when the loop is idle', async () => {
+    setReducedMotion(true);
+    mountVisualiser();
+    await settle();
+    const before = gl.drawArrays.mock.calls.length;
+    window.dispatchEvent(new Event('resize'));
+    expect(gl.drawArrays.mock.calls.length).toBeGreaterThan(before);
+  });
+
+  it('skips the resize redraw while the animation loop is running', async () => {
+    mountVisualiser();
+    await settle();
+    const before = gl.drawArrays.mock.calls.length;
+    window.dispatchEvent(new Event('resize'));
+    expect(gl.drawArrays.mock.calls.length).toBe(before);
+  });
+
   it('pauses on hidden and resumes on visible', async () => {
     mountVisualiser();
     await settle();

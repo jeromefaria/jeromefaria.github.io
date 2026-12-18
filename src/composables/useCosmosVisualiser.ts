@@ -83,6 +83,10 @@ export const useCosmosVisualiser = (
     else resume();
   };
 
+  const handleResize = (): void => {
+    if (!frameHandle) drawFrame();
+  };
+
   const start = async (): Promise<void> => {
     const canvas = canvasRef.value;
     if (!canvas) return;
@@ -100,11 +104,13 @@ export const useCosmosVisualiser = (
     if (prefersReducedMotion()) drawFrame();
     else loop();
     document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('resize', handleResize);
   };
 
   const stop = (): void => {
     pause();
     document.removeEventListener('visibilitychange', handleVisibility);
+    window.removeEventListener('resize', handleResize);
     renderer?.dispose();
     renderer = null;
   };
