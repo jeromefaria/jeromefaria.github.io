@@ -41,6 +41,12 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/WorksView.vue'),
   },
   {
+    path: '/cosmos',
+    name: 'cosmos',
+    component: () => import('@/views/CosmosView.vue'),
+    meta: { englishOnly: true, palette: { title: 'palette.cosmos', keywords: 'palette.kw.cosmos' } },
+  },
+  {
     path: '/live',
     name: 'live',
     component: () => import('@/views/LiveView.vue'),

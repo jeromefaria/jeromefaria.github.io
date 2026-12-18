@@ -11,6 +11,7 @@ describe('router routes', () => {
       '/about',
       '/works',
       '/works/:releaseId',
+      '/cosmos',
       '/live',
       '/live/:eventId',
       '/press',

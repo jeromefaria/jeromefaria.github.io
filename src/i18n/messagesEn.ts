@@ -204,6 +204,7 @@ export const en = {
       Recent: 'Recent',
     },
     home: 'Home',
+    cosmos: 'Cosmos',
     pressKit: 'Press Kit',
     cv: 'CV',
     copyright: 'Copyright',
@@ -230,6 +231,7 @@ export const en = {
     stopPlayback: 'Stop playback',
     kw: {
       home: 'start index',
+      cosmos: 'cosmos visualiser visualizer generative drone la monte young dream house just intonation well-tuned piano live set webgl',
       worksSection: 'works',
       works: 'discography releases music albums',
       live: 'shows concerts performances gigs',

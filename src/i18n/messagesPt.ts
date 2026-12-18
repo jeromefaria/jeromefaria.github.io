@@ -206,6 +206,7 @@ export const pt: MessageSchema = {
       Recent: 'Recentes',
     },
     home: 'Início',
+    cosmos: 'Cosmos',
     pressKit: 'Dossier de Imprensa',
     cv: 'CV',
     copyright: 'Direitos de autor',
@@ -232,6 +233,7 @@ export const pt: MessageSchema = {
     stopPlayback: 'Parar reprodução',
     kw: {
       home: 'início principal índice',
+      cosmos: 'cosmos visualizador generativo drone la monte young dream house entoação justa well-tuned piano concerto ao vivo webgl',
       worksSection: 'obras',
       works: 'discografia edições música álbuns',
       live: 'concertos actuações espectáculos',
