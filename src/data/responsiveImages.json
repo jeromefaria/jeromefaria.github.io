@@ -17,6 +17,15 @@
     "width": 1600,
     "height": 1600
   },
+  "cosmos": {
+    "widths": [
+      320,
+      640,
+      960
+    ],
+    "width": 1600,
+    "height": 1600
+  },
   "contraplacado": {
     "widths": [
       320,

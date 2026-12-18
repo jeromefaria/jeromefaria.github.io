@@ -5,6 +5,25 @@ export const solo: WorksSection = {
   id: 'solo',
   items: [
     {
+      id: 'cosmos',
+      title: 'Cosmos',
+      coverImage: '/images/cosmos.jpg',
+      meta: {
+        kind: 'music',
+        mediums: ['Digital'],
+        editions: [{ label: 'brqn', catalog: 'BRQN010' }],
+        released: '2026-12-25',
+      },
+      tracklist: [
+        { title: 'Cosmos' },
+      ],
+      credits: {
+        style: 'by',
+        clauses: [{ role: 'performed', of: 'Jerome Faria' }],
+        note: { en: 'For La Monte Young, in his tunings from "The Second Dream of the High-Tension Line Stepdown Transformer" and "The Well-Tuned Piano"', pt: 'Para La Monte Young, nas suas afinações de "The Second Dream of the High-Tension Line Stepdown Transformer" e "The Well-Tuned Piano"' },
+      },
+    },
+    {
       id: 'contraplacado',
       title: 'Contraplacado',
       bandcampId: '219697804',
