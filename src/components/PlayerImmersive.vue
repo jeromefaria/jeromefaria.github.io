@@ -9,6 +9,7 @@ import TransportControls from '@/components/TransportControls.vue';
 import { useCosmosSeed } from '@/composables/useCosmosSeed';
 import { IDLE_REVEAL_DELAY_MS, useIdleReveal } from '@/composables/useIdleReveal';
 import { usePlayer } from '@/composables/usePlayer';
+import { DRIFT_OFFSET_SECONDS } from '@/cosmos/field';
 import { getReleaseAudio } from '@/data/audio';
 import { useT } from '@/i18n/useT';
 
@@ -17,13 +18,17 @@ const COSMOS_RELEASE_ID = 'cosmos';
 const emit = defineEmits<{ exit: [] }>();
 
 const t = useT();
-const { currentTrack } = usePlayer();
+const { currentTrack, currentTime } = usePlayer();
 const seed = useCosmosSeed();
 
 const isCosmosBackdrop = computed(() =>
   getReleaseAudio(COSMOS_RELEASE_ID).some(track => track.key === currentTrack.value?.key));
 
 const { isIdle } = useIdleReveal(IDLE_REVEAL_DELAY_MS, isCosmosBackdrop);
+
+// eslint-disable-next-line local/no-comments -- irreducible dual-timeline gotcha
+// The audio plays the mastered timeline (currentTime); the field's drift clock leads it by DRIFT_OFFSET_SECONDS (field.ts §6), so advance the clock to keep the field on the music.
+const fieldTime = (): number => currentTime.value + DRIFT_OFFSET_SECONDS;
 
 const closeButton = ref<HTMLElement>();
 
@@ -45,6 +50,7 @@ onMounted(() => closeButton.value?.focus());
       v-if="isCosmosBackdrop"
       class="player-screen__immersive-visualiser"
       :seed="seed"
+      :time-source="fieldTime"
       aria-hidden="true"
     />
 

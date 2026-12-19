@@ -2,6 +2,7 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { IDLE_REVEAL_DELAY_MS } from '@/composables/useIdleReveal';
+import { DRIFT_OFFSET_SECONDS } from '@/cosmos/field';
 
 const COSMOS_TRACK = { key: 'BRQN010/01-cosmos.m4a', title: 'Cosmos', duration: 1847 };
 const OTHER_TRACK = { key: 'x/1.m4a', title: 'One', duration: 100, artwork: '/cover.jpg' };
@@ -41,6 +42,29 @@ describe('PlayerImmersive', () => {
     expect(wrapper.find('.player-screen__immersive-visualiser').exists()).toBe(true);
     expect(wrapper.find('.player-screen__immersive-art').exists()).toBe(true);
     expect(wrapper.classes()).toContain('player-screen__immersive--field');
+  });
+
+  it('drives the field clock from the audio time plus the drift offset', async () => {
+    await player.play([COSMOS_TRACK], 0);
+
+    let fieldTime: (() => number) | undefined;
+    mount(component, {
+      attachTo: document.body,
+      global: {
+        stubs: {
+          CosmosVisualiser: {
+            props: ['timeSource'],
+            setup(props: { timeSource: () => number }) {
+              fieldTime = props.timeSource;
+              return () => null;
+            },
+          },
+        },
+      },
+    });
+    await flushPromises();
+
+    expect(fieldTime?.()).toBe(DRIFT_OFFSET_SECONDS);
   });
 
   it('auto-hides the artwork and controls once idle on the Cosmos track', async () => {
