@@ -5,6 +5,7 @@ import type { Locale } from '@/i18n/messages';
 
 export interface PaletteRouteMeta {
   title: string;
+  subtitle?: string;
   keywords: string;
 }
 
@@ -44,7 +45,10 @@ export const routes: RouteRecordRaw[] = [
     path: '/cosmos',
     name: 'cosmos',
     component: () => import('@/views/CosmosView.vue'),
-    meta: { englishOnly: true, palette: { title: 'palette.cosmos', keywords: 'palette.kw.cosmos' } },
+    meta: {
+      englishOnly: true,
+      palette: { title: 'palette.cosmos', subtitle: 'palette.cosmosSubtitle', keywords: 'palette.kw.cosmos' },
+    },
   },
   {
     path: '/live',

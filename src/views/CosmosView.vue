@@ -59,7 +59,7 @@ if (release) {
   const head = releaseHead(release, current.value);
   usePageHead({
     title: head.title,
-    description: head.description,
+    description: t('cosmos.metaDescription'),
     image: '/og-cosmos.jpg',
     imageDimensions: OG_CARD_DIMENSIONS,
     schema: createReleaseSchema(release, current.value, `${siteConfig.url}${route.path}`),

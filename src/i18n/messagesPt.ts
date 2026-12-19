@@ -94,6 +94,7 @@ export const pt: MessageSchema = {
   cosmos: {
     enterFullscreen: 'Ver em ecrã inteiro',
     exitFullscreen: 'Sair do ecrã inteiro',
+    metaDescription: 'Uma Dream House virtual para La Monte Young — um campo contínuo de luz e som onde se entra e se permanece, afinado às suas ressonâncias em entoação justa.',
   },
   lightbox: {
     imageLabel: 'Imagem {index} de {total}',
@@ -211,6 +212,7 @@ export const pt: MessageSchema = {
     },
     home: 'Início',
     cosmos: 'Cosmos',
+    cosmosSubtitle: 'Uma Dream House virtual',
     pressKit: 'Dossier de Imprensa',
     cv: 'CV',
     copyright: 'Direitos de autor',

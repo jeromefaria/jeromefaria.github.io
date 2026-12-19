@@ -92,6 +92,7 @@ export const en = {
   cosmos: {
     enterFullscreen: 'Enter fullscreen',
     exitFullscreen: 'Exit fullscreen',
+    metaDescription: 'A virtual Dream House for La Monte Young — an always-running field of light and tone you enter and dwell in, tuned to his just-intonation drones.',
   },
   lightbox: {
     imageLabel: 'Image {index} of {total}',
@@ -209,6 +210,7 @@ export const en = {
     },
     home: 'Home',
     cosmos: 'Cosmos',
+    cosmosSubtitle: 'A Virtual Dream House',
     pressKit: 'Press Kit',
     cv: 'CV',
     copyright: 'Copyright',
