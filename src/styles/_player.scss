@@ -420,6 +420,11 @@
     }
   }
 
+  &__immersive-visualiser {
+    position: absolute;
+    inset: 0;
+  }
+
   &__immersive-bar {
     position: absolute;
     right: 0;

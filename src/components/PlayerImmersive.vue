@@ -1,15 +1,26 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
+import CosmosVisualiser from '@/components/CosmosVisualiser.vue';
 import IconClose from '@/components/IconClose.vue';
 import PlayerArtwork from '@/components/PlayerArtwork.vue';
 import PlayerSeek from '@/components/PlayerSeek.vue';
 import TransportControls from '@/components/TransportControls.vue';
+import { useCosmosSeed } from '@/composables/useCosmosSeed';
+import { usePlayer } from '@/composables/usePlayer';
+import { getReleaseAudio } from '@/data/audio';
 import { useT } from '@/i18n/useT';
+
+const COSMOS_RELEASE_ID = 'cosmos';
 
 const emit = defineEmits<{ exit: [] }>();
 
 const t = useT();
+const { currentTrack } = usePlayer();
+const seed = useCosmosSeed();
+
+const isCosmosBackdrop = computed(() =>
+  getReleaseAudio(COSMOS_RELEASE_ID).some(track => track.key === currentTrack.value?.key));
 
 const closeButton = ref<HTMLElement>();
 
@@ -23,6 +34,13 @@ onMounted(() => closeButton.value?.focus());
     @touchstart.stop
     @touchend.stop
   >
+    <CosmosVisualiser
+      v-if="isCosmosBackdrop"
+      class="player-screen__immersive-visualiser"
+      :seed="seed"
+      aria-hidden="true"
+    />
+
     <div class="player-screen__immersive-art">
       <PlayerArtwork />
     </div>
