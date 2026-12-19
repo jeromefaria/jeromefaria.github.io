@@ -1,3 +1,4 @@
+import { flushPromises } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { releaseById } from '@/data/works';
@@ -5,6 +6,12 @@ import { mountView } from '@/test-support/viewHarness';
 import type { Release } from '@/types';
 
 const overrides = vi.hoisted(() => ({ findRelease: null as null | (() => Release | undefined) }));
+
+const originalRequestFullscreen = HTMLElement.prototype.requestFullscreen;
+
+const setFullscreenEnabled = (value: boolean): void => {
+  Object.defineProperty(document, 'fullscreenEnabled', { value, configurable: true });
+};
 
 vi.mock('@/utils/releasePermalink', async importOriginal => {
   const actual = await importOriginal<typeof import('@/utils/releasePermalink')>();
@@ -19,6 +26,9 @@ const CosmosView = (await import('./CosmosView.vue')).default;
 describe('CosmosView', () => {
   afterEach(() => {
     overrides.findRelease = null;
+    setFullscreenEnabled(false);
+    Object.defineProperty(document, 'fullscreenElement', { value: null, configurable: true });
+    HTMLElement.prototype.requestFullscreen = originalRequestFullscreen;
   });
 
   it('renders the visualiser with the cover art as the WebGL fallback', async () => {
@@ -34,6 +44,51 @@ describe('CosmosView', () => {
 
     expect(wrapper.find('.cosmos').exists()).toBe(false);
     expect(wrapper.find('.not-found').exists()).toBe(true);
+  });
+
+  it('shows the fullscreen control when the Fullscreen API is available', async () => {
+    setFullscreenEnabled(true);
+    const wrapper = await mountView(CosmosView, '/cosmos');
+    await flushPromises();
+
+    const button = wrapper.find('.cosmos__fullscreen');
+    expect(button.exists()).toBe(true);
+    expect(button.attributes('aria-label')).toBe('Enter fullscreen');
+  });
+
+  it('hides the fullscreen control when the Fullscreen API is unavailable', async () => {
+    setFullscreenEnabled(false);
+    const wrapper = await mountView(CosmosView, '/cosmos');
+    await flushPromises();
+
+    expect(wrapper.find('.cosmos__fullscreen').exists()).toBe(false);
+  });
+
+  it('requests fullscreen when the control is clicked', async () => {
+    setFullscreenEnabled(true);
+    const requestFullscreen = vi.fn(() => Promise.resolve());
+    HTMLElement.prototype.requestFullscreen = requestFullscreen;
+    const wrapper = await mountView(CosmosView, '/cosmos');
+    await flushPromises();
+
+    await wrapper.find('.cosmos__fullscreen').trigger('click');
+
+    expect(requestFullscreen).toHaveBeenCalled();
+  });
+
+  it('swaps the control label to exit while fullscreen is active', async () => {
+    setFullscreenEnabled(true);
+    const wrapper = await mountView(CosmosView, '/cosmos');
+    await flushPromises();
+
+    Object.defineProperty(document, 'fullscreenElement', {
+      value: wrapper.find('.cosmos').element,
+      configurable: true,
+    });
+    document.dispatchEvent(new Event('fullscreenchange'));
+    await flushPromises();
+
+    expect(wrapper.find('.cosmos__fullscreen').attributes('aria-label')).toBe('Exit fullscreen');
   });
 
   it('omits the head image when the release has no cover art', async () => {

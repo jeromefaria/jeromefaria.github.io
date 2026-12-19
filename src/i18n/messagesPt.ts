@@ -91,6 +91,10 @@ export const pt: MessageSchema = {
     statusPaused: 'Em pausa: {title}',
     bandcampTitle: '{title} — leitor Bandcamp',
   },
+  cosmos: {
+    enterFullscreen: 'Ver em ecrã inteiro',
+    exitFullscreen: 'Sair do ecrã inteiro',
+  },
   lightbox: {
     imageLabel: 'Imagem {index} de {total}',
     videoLabel: 'Vídeo {index} de {total}',

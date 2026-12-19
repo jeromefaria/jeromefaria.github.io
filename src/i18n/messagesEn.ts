@@ -89,6 +89,10 @@ export const en = {
     statusPaused: 'Paused: {title}',
     bandcampTitle: '{title} — Bandcamp player',
   },
+  cosmos: {
+    enterFullscreen: 'Enter fullscreen',
+    exitFullscreen: 'Exit fullscreen',
+  },
   lightbox: {
     imageLabel: 'Image {index} of {total}',
     videoLabel: 'Video {index} of {total}',

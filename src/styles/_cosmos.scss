@@ -18,9 +18,36 @@ body:has(.cosmos) {
   }
 }
 
+.cosmos__fullscreen {
+  position: absolute;
+  right: calc(#{$spacing-4} + env(safe-area-inset-right, 0px));
+  bottom: calc(#{$spacing-4} + env(safe-area-inset-bottom, 0px));
+  z-index: $z-masthead;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: $touch-target-min;
+  height: $touch-target-min;
+  padding: 0;
+  color: var(--text-overlay);
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: opacity $transition-base;
+
+  &:focus-visible {
+    @include focus-ring(-2px, var(--text-overlay));
+  }
+}
+
+.cosmos__fullscreen-icon {
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 55%));
+}
+
 body.cosmos-chrome-idle {
   .masthead,
-  footer {
+  footer,
+  .cosmos__fullscreen {
     pointer-events: none;
     opacity: 0;
   }
@@ -29,14 +56,16 @@ body.cosmos-chrome-idle {
 @media (prefers-reduced-motion: reduce) {
   body:has(.cosmos) {
     .masthead,
-    footer {
+    footer,
+    .cosmos__fullscreen {
       transition: none;
     }
   }
 
   body.cosmos-chrome-idle {
     .masthead,
-    footer {
+    footer,
+    .cosmos__fullscreen {
       pointer-events: auto;
       opacity: 1;
     }
