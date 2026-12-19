@@ -7,7 +7,7 @@ export interface FullscreenControls {
   toggle: () => Promise<void>;
 }
 
-export const useFullscreen = (target: Ref<HTMLElement | null>): FullscreenControls => {
+export const useFullscreen = (target?: Ref<HTMLElement | null>): FullscreenControls => {
   const isSupported = ref(false);
   const isFullscreen = ref(false);
 
@@ -22,7 +22,7 @@ export const useFullscreen = (target: Ref<HTMLElement | null>): FullscreenContro
         return;
       }
 
-      await target.value?.requestFullscreen();
+      await (target?.value ?? document.documentElement).requestFullscreen();
     } catch {
       sync();
     }

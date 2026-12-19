@@ -70,6 +70,20 @@ describe('useFullscreen', () => {
     expect(exitFullscreen).not.toHaveBeenCalled();
   });
 
+  it('requests fullscreen on the document element when no target is given', async () => {
+    let controls!: FullscreenControls;
+    mount(defineComponent({
+      setup() {
+        controls = useFullscreen();
+        return () => h('div');
+      },
+    }));
+    await flushPromises();
+    await controls.toggle();
+    expect(requestFullscreen).toHaveBeenCalledTimes(1);
+    expect(requestFullscreen.mock.instances[0]).toBe(document.documentElement);
+  });
+
   it('exits fullscreen on toggle when already fullscreen', async () => {
     const { getControls } = mountFullscreen();
     await flushPromises();

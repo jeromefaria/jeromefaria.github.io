@@ -19,10 +19,10 @@ body:has(.cosmos) {
 }
 
 .cosmos__fullscreen {
-  position: absolute;
+  position: fixed;
   right: calc(#{$spacing-4} + env(safe-area-inset-right, 0px));
   bottom: calc(#{$spacing-4} + env(safe-area-inset-bottom, 0px));
-  z-index: $z-masthead;
+  z-index: $z-cosmos-control;
   display: inline-flex;
   align-items: center;
   justify-content: center;

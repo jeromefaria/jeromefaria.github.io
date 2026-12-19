@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 
 import CosmosVisualiser from '@/components/CosmosVisualiser.vue';
@@ -22,8 +22,7 @@ const t = useT();
 const seed = useCosmosSeed();
 const release = findRelease('cosmos');
 
-const cosmosRef = ref<HTMLElement | null>(null);
-const fullscreen = useFullscreen(cosmosRef);
+const fullscreen = useFullscreen();
 const fullscreenLabel = computed(() =>
   (fullscreen.isFullscreen.value ? t('cosmos.exitFullscreen') : t('cosmos.enterFullscreen')),
 );
@@ -43,24 +42,22 @@ if (release) {
 
 <template>
   <NotFound v-if="!release" />
-  <div
-    v-else
-    ref="cosmosRef"
-    class="cosmos"
-  >
-    <CosmosVisualiser
-      class="cosmos__visual"
-      :seed="seed"
-    >
-      <template #fallback>
-        <ResponsivePicture
-          v-if="hasCoverImage(release)"
-          class="cosmos__cover"
-          :src="release.coverImage"
-          :alt="release.title"
-        />
-      </template>
-    </CosmosVisualiser>
+  <template v-else>
+    <div class="cosmos">
+      <CosmosVisualiser
+        class="cosmos__visual"
+        :seed="seed"
+      >
+        <template #fallback>
+          <ResponsivePicture
+            v-if="hasCoverImage(release)"
+            class="cosmos__cover"
+            :src="release.coverImage"
+            :alt="release.title"
+          />
+        </template>
+      </CosmosVisualiser>
+    </div>
     <button
       v-if="fullscreen.isSupported.value"
       type="button"
@@ -88,7 +85,7 @@ if (release) {
         </template>
       </svg>
     </button>
-  </div>
+  </template>
 </template>
 
 <style scoped lang="scss">
