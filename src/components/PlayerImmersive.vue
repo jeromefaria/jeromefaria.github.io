@@ -7,6 +7,7 @@ import PlayerArtwork from '@/components/PlayerArtwork.vue';
 import PlayerSeek from '@/components/PlayerSeek.vue';
 import TransportControls from '@/components/TransportControls.vue';
 import { useCosmosSeed } from '@/composables/useCosmosSeed';
+import { IDLE_REVEAL_DELAY_MS, useIdleReveal } from '@/composables/useIdleReveal';
 import { usePlayer } from '@/composables/usePlayer';
 import { getReleaseAudio } from '@/data/audio';
 import { useT } from '@/i18n/useT';
@@ -22,6 +23,8 @@ const seed = useCosmosSeed();
 const isCosmosBackdrop = computed(() =>
   getReleaseAudio(COSMOS_RELEASE_ID).some(track => track.key === currentTrack.value?.key));
 
+const { isIdle } = useIdleReveal(IDLE_REVEAL_DELAY_MS, isCosmosBackdrop);
+
 const closeButton = ref<HTMLElement>();
 
 onMounted(() => closeButton.value?.focus());
@@ -30,6 +33,10 @@ onMounted(() => closeButton.value?.focus());
 <template>
   <div
     class="player-screen__immersive"
+    :class="{
+      'player-screen__immersive--field': isCosmosBackdrop,
+      'player-screen__immersive--field-idle': isCosmosBackdrop && isIdle,
+    }"
     @click="emit('exit')"
     @touchstart.stop
     @touchend.stop

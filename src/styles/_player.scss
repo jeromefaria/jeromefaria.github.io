@@ -276,6 +276,14 @@
   .player-immersive-leave-active {
     transition: none;
   }
+
+  .player-screen__immersive--field {
+    .player-screen__immersive-art,
+    .player-screen__immersive-bar,
+    .player-screen__immersive-close {
+      transition: none;
+    }
+  }
 }
 
 .player-slide-enter-active,
@@ -477,6 +485,29 @@
     svg {
       width: 1.5rem;
       height: 1.5rem;
+    }
+  }
+
+  &__immersive--field {
+    .player-screen__immersive-art {
+      transition: opacity $transition-base;
+    }
+
+    .player-screen__immersive-art,
+    .player-screen__immersive-bar,
+    .player-screen__immersive-close {
+      opacity: 1;
+    }
+  }
+
+  &__immersive--field-idle {
+    cursor: none;
+
+    .player-screen__immersive-art,
+    .player-screen__immersive-bar,
+    .player-screen__immersive-close {
+      pointer-events: none;
+      opacity: 0;
     }
   }
 

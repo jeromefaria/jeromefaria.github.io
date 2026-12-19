@@ -1,6 +1,8 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { IDLE_REVEAL_DELAY_MS } from '@/composables/useIdleReveal';
+
 const COSMOS_TRACK = { key: 'BRQN010/01-cosmos.m4a', title: 'Cosmos', duration: 1847 };
 const OTHER_TRACK = { key: 'x/1.m4a', title: 'One', duration: 100, artwork: '/cover.jpg' };
 
@@ -38,6 +40,24 @@ describe('PlayerImmersive', () => {
 
     expect(wrapper.find('.player-screen__immersive-visualiser').exists()).toBe(true);
     expect(wrapper.find('.player-screen__immersive-art').exists()).toBe(true);
+    expect(wrapper.classes()).toContain('player-screen__immersive--field');
+  });
+
+  it('auto-hides the artwork and controls once idle on the Cosmos track', async () => {
+    vi.useFakeTimers();
+    await player.play([COSMOS_TRACK], 0);
+    const wrapper = mount(component, { attachTo: document.body });
+    await flushPromises();
+
+    expect(wrapper.classes()).not.toContain('player-screen__immersive--field-idle');
+
+    vi.advanceTimersByTime(IDLE_REVEAL_DELAY_MS);
+    await flushPromises();
+
+    expect(wrapper.classes()).toContain('player-screen__immersive--field-idle');
+
+    wrapper.unmount();
+    vi.useRealTimers();
   });
 
   it('renders the static artwork for a non-Cosmos track', async () => {

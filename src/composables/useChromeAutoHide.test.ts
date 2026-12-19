@@ -3,9 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { defineComponent } from 'vue';
 
 import { useChromeAutoHide } from './useChromeAutoHide';
+import { IDLE_REVEAL_DELAY_MS } from './useIdleReveal';
 
 const IDLE_CLASS = 'cosmos-chrome-idle';
-const IDLE_DELAY_MS = 2600;
+const IDLE_DELAY_MS = IDLE_REVEAL_DELAY_MS;
 
 const Host = defineComponent({
   setup() {
