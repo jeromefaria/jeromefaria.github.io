@@ -9,7 +9,6 @@ import TransportControls from '@/components/TransportControls.vue';
 import { useCosmosSeed } from '@/composables/useCosmosSeed';
 import { IDLE_REVEAL_DELAY_MS, useIdleReveal } from '@/composables/useIdleReveal';
 import { usePlayer } from '@/composables/usePlayer';
-import { DRIFT_OFFSET_SECONDS } from '@/cosmos/field';
 import { getReleaseAudio } from '@/data/audio';
 import { useT } from '@/i18n/useT';
 
@@ -26,9 +25,7 @@ const isCosmosBackdrop = computed(() =>
 
 const { isIdle } = useIdleReveal(IDLE_REVEAL_DELAY_MS, isCosmosBackdrop);
 
-// eslint-disable-next-line local/no-comments -- irreducible dual-timeline gotcha
-// The audio plays the mastered timeline (currentTime); the field's drift clock leads it by DRIFT_OFFSET_SECONDS (field.ts §6), so advance the clock to keep the field on the music.
-const fieldTime = (): number => currentTime.value + DRIFT_OFFSET_SECONDS;
+const fieldTime = (): number => currentTime.value;
 
 const closeButton = ref<HTMLElement>();
 
