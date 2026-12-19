@@ -8,6 +8,7 @@ export const solo: WorksSection = {
       id: 'cosmos',
       title: 'Cosmos',
       coverImage: '/images/cosmos.jpg',
+      visualiserPath: '/cosmos',
       meta: {
         kind: 'music',
         mediums: ['Digital'],

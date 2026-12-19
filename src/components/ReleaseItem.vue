@@ -88,6 +88,10 @@ const notesHref = computed(() => {
   const essay = essayForRelease(props.release.id);
   return essay ? toLocalePath(`/writing/${essay.slug}`) : undefined;
 });
+
+const visualiserHref = computed(() =>
+  current.value === 'en' && props.release.visualiserPath ? toLocalePath(props.release.visualiserPath) : undefined,
+);
 </script>
 
 <template>
@@ -195,6 +199,7 @@ const notesHref = computed(() => {
         :source-id="release.id"
         :download-url="hasBandcampUrl(release) ? release.bandcampUrl : undefined"
         :notes-href="notesHref"
+        :visualiser-href="visualiserHref"
         @open-lightbox="emit('open-lightbox', $event)"
       />
     </div>

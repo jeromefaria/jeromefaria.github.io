@@ -57,6 +57,7 @@ export const en = {
     videoUnavailable: 'This video cannot be displayed.',
     download: 'Download',
     notes: 'Notes',
+    enter: 'Enter',
     view: 'View {label}',
     downloadAria: 'Download this release from Bandcamp (opens in a new tab)',
     photoBy: 'Photo by',

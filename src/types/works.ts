@@ -108,6 +108,7 @@ export interface Release {
   soundcloudUrl?: string;
   discogsUrl?: string;
   externalUrl?: string;
+  visualiserPath?: string;
   coverImage?: string;
   tracklist?: Track[];
   language?: string;

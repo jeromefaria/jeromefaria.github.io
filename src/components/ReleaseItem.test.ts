@@ -66,6 +66,15 @@ const chaptered: Release = {
   ],
 };
 
+const withVisualiser: Release = {
+  id: 'cosmos-test',
+  title: 'Cosmos',
+  meta: { kind: 'music', mediums: ['Digital'], editions: [{ label: { text: 'brqn' } }], released: '2026' },
+  coverImage: '/images/cosmos.jpg',
+  visualiserPath: '/cosmos',
+  tracklist: [{ title: 'Cosmos' }],
+};
+
 const staticCover: Release = {
   id: 'static-cover',
   title: 'Depolarized',
@@ -447,5 +456,23 @@ describe('ReleaseItem', () => {
     const wrapper = mount(ReleaseItem, { props: { release: chaptered }, global: { plugins: [ptRouter] } });
 
     expect(wrapper.findAll('.media-links a').some(link => link.text() === 'Notes')).toBe(false);
+  });
+
+  it('links a release that has a visualiser to it as an Enter link', () => {
+    const enter = mountRelease(withVisualiser).findAll('.media-links a').find(link => link.text() === 'Enter');
+
+    expect(enter?.attributes('href')).toBe('/cosmos');
+  });
+
+  it('omits the visualiser Enter link on the Portuguese locale', async () => {
+    const ptRouter = createRouter({
+      history: createMemoryHistory(),
+      routes: [{ path: '/:pathMatch(.*)*', meta: { locale: 'pt' }, component: { render: () => null } }],
+    });
+    ptRouter.push('/pt/works');
+    await ptRouter.isReady();
+    const wrapper = mount(ReleaseItem, { props: { release: withVisualiser }, global: { plugins: [ptRouter] } });
+
+    expect(wrapper.findAll('.media-links a').some(link => link.text() === 'Enter')).toBe(false);
   });
 });

@@ -59,6 +59,7 @@ export const pt: MessageSchema = {
     videoUnavailable: 'Não é possível mostrar este vídeo.',
     download: 'Descarregar',
     notes: 'Notas',
+    enter: 'Entrar',
     view: 'Ver {label}',
     downloadAria: 'Descarregar esta edição do Bandcamp (abre num novo separador)',
     photoBy: 'Foto de',

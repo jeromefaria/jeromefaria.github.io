@@ -14,8 +14,9 @@ const props = withDefaults(
     posters?: LightboxItem[];
     downloadUrl?: string | undefined;
     notesHref?: string | undefined;
+    visualiserHref?: string | undefined;
   }>(),
-  { posters: () => [], downloadUrl: undefined, notesHref: undefined },
+  { posters: () => [], downloadUrl: undefined, notesHref: undefined, visualiserHref: undefined },
 );
 
 const emit = defineEmits<{
@@ -27,7 +28,8 @@ const t = useT();
 type MediaLink =
   | { type: 'lightbox'; label: string; items: LightboxItem[]; kind: LightboxMediaKind }
   | { type: 'download'; label: string; href: string; aria: string }
-  | { type: 'notes'; label: string; href: string };
+  | { type: 'notes'; label: string; href: string }
+  | { type: 'visualiser'; label: string; href: string };
 
 const links = computed<MediaLink[]>(() => {
   const collected: MediaLink[] = [];
@@ -46,6 +48,9 @@ const links = computed<MediaLink[]>(() => {
   }
   if (props.notesHref) {
     collected.push({ type: 'notes', label: t('media.notes'), href: props.notesHref });
+  }
+  if (props.visualiserHref) {
+    collected.push({ type: 'visualiser', label: t('media.enter'), href: props.visualiserHref });
   }
 
   return collected.sort((first, second) => first.label.localeCompare(second.label));
