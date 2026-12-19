@@ -16,11 +16,16 @@ body:has(.cosmos) {
     border: none;
     transition: opacity $transition-base;
   }
+
+  .player-bar,
+  .player-screen {
+    display: none;
+  }
 }
 
-.cosmos__fullscreen {
+.cosmos__fullscreen,
+.cosmos__playback {
   position: fixed;
-  right: calc(#{$spacing-4} + env(safe-area-inset-right, 0px));
   bottom: calc(#{$spacing-4} + env(safe-area-inset-bottom, 0px));
   z-index: $z-cosmos-control;
   display: inline-flex;
@@ -40,14 +45,24 @@ body:has(.cosmos) {
   }
 }
 
-.cosmos__fullscreen-icon {
+.cosmos__fullscreen {
+  right: calc(#{$spacing-4} + env(safe-area-inset-right, 0px));
+}
+
+.cosmos__playback {
+  left: calc(#{$spacing-4} + env(safe-area-inset-left, 0px));
+}
+
+.cosmos__fullscreen-icon,
+.cosmos__playback-icon {
   filter: drop-shadow(0 1px 3px rgb(0 0 0 / 55%));
 }
 
 body.cosmos-chrome-idle {
   .masthead,
   footer,
-  .cosmos__fullscreen {
+  .cosmos__fullscreen,
+  .cosmos__playback {
     pointer-events: none;
     opacity: 0;
   }
@@ -57,7 +72,8 @@ body.cosmos-chrome-idle {
   body:has(.cosmos) {
     .masthead,
     footer,
-    .cosmos__fullscreen {
+    .cosmos__fullscreen,
+    .cosmos__playback {
       transition: none;
     }
   }
@@ -65,7 +81,8 @@ body.cosmos-chrome-idle {
   body.cosmos-chrome-idle {
     .masthead,
     footer,
-    .cosmos__fullscreen {
+    .cosmos__fullscreen,
+    .cosmos__playback {
       pointer-events: auto;
       opacity: 1;
     }

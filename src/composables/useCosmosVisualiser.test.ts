@@ -202,6 +202,15 @@ describe('useCosmosVisualiser', () => {
     expect(timeSource).toHaveBeenCalled();
   });
 
+  it('falls back to the wall clock when the time source returns null', async () => {
+    const timeSource = vi.fn(() => null);
+    const { getControls } = mountVisualiser({ timeSource });
+    await settle();
+    advanceFrame();
+    expect(timeSource).toHaveBeenCalled();
+    expect(getControls().isSupported.value).toBe(true);
+  });
+
   it('sizes the canvas to the display and caps the pixel ratio', async () => {
     setPixelRatio(3);
     const { wrapper } = mountVisualiser({ maxPixelRatio: 2 });

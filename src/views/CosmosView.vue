@@ -9,6 +9,8 @@ import { useChromeAutoHide } from '@/composables/useChromeAutoHide';
 import { useCosmosSeed } from '@/composables/useCosmosSeed';
 import { useFullscreen } from '@/composables/useFullscreen';
 import { usePageHead } from '@/composables/usePageHead';
+import { usePlayer } from '@/composables/usePlayer';
+import { getReleaseAudio } from '@/data/audio';
 import { siteConfig } from '@/data/navigation';
 import { useLocalized } from '@/i18n/localized';
 import { useT } from '@/i18n/useT';
@@ -21,6 +23,30 @@ const { current } = useLocalized();
 const t = useT();
 const seed = useCosmosSeed();
 const release = findRelease('cosmos');
+
+const { currentTrack, currentTime, isPlaying, play, toggle } = usePlayer();
+const cosmosTracks = getReleaseAudio('cosmos');
+const hasAudio = cosmosTracks.length > 0;
+
+const isCosmosTrack = computed(() => cosmosTracks.some(track => track.key === currentTrack.value?.key));
+const isCosmosPlaying = computed(() => isCosmosTrack.value && isPlaying.value);
+
+const fieldTime = (): number | null => (isCosmosTrack.value ? currentTime.value : null);
+
+const playbackLabel = computed(() =>
+  (isCosmosPlaying.value ? t('player.pause') : t('player.playTitle', { title: release?.title ?? '' })));
+
+const startOrToggle = (): void => {
+  if (isCosmosTrack.value) {
+    toggle();
+    return;
+  }
+
+  const context = release
+    ? { album: release.title, ...(hasCoverImage(release) ? { artwork: release.coverImage } : {}) }
+    : {};
+  void play(cosmosTracks, 0, context);
+};
 
 const fullscreen = useFullscreen();
 const fullscreenLabel = computed(() =>
@@ -47,6 +73,7 @@ if (release) {
       <CosmosVisualiser
         class="cosmos__visual"
         :seed="seed"
+        :time-source="fieldTime"
       >
         <template #fallback>
           <ResponsivePicture
@@ -58,6 +85,31 @@ if (release) {
         </template>
       </CosmosVisualiser>
     </div>
+    <button
+      v-if="hasAudio"
+      type="button"
+      class="cosmos__playback"
+      :aria-label="playbackLabel"
+      @click="startOrToggle"
+    >
+      <svg
+        class="cosmos__playback-icon"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          v-if="isCosmosPlaying"
+          d="M8 5h3v14H8zM13 5h3v14h-3z"
+        />
+        <path
+          v-else
+          d="M8 5v14l11-7z"
+        />
+      </svg>
+    </button>
     <button
       v-if="fullscreen.isSupported.value"
       type="button"

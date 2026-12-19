@@ -11,7 +11,7 @@ export interface CosmosVisualiserOptions {
   seed?: number | undefined;
   dither?: boolean | undefined;
   maxPixelRatio?: number | undefined;
-  timeSource?: (() => number) | undefined;
+  timeSource?: (() => number | null) | undefined;
 }
 
 export interface CosmosVisualiserControls {
@@ -43,7 +43,8 @@ export const useCosmosVisualiser = (
   const prefersReducedMotion = (): boolean => motionQuery?.matches ?? false;
 
   const playheadSeconds = (): number => {
-    if (timeSource) return timeSource();
+    const sourced = timeSource?.() ?? null;
+    if (sourced !== null) return sourced;
     const elapsed = (performance.now() - startTimestamp) / 1000;
     return elapsed % pieceDuration;
   };

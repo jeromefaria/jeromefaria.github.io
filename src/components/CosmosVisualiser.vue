@@ -7,7 +7,7 @@ const props = defineProps<{
   seed?: number;
   dither?: boolean;
   maxPixelRatio?: number;
-  timeSource?: () => number;
+  timeSource?: () => number | null;
 }>();
 
 const canvasRef = ref<HTMLCanvasElement | null>(null);

@@ -1,9 +1,14 @@
 import { flushPromises } from '@vue/test-utils';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import CosmosVisualiser from '@/components/CosmosVisualiser.vue';
+import { getMediaElement, play, seek, stop, usePlayer } from '@/composables/usePlayer';
+import { getReleaseAudio } from '@/data/audio';
 import { releaseById } from '@/data/works';
 import { mountView } from '@/test-support/viewHarness';
 import type { Release } from '@/types';
+
+const COSMOS_TRACK_KEY = 'BRQN010/01-cosmos.m4a';
 
 const overrides = vi.hoisted(() => ({ findRelease: null as null | (() => Release | undefined) }));
 
@@ -24,7 +29,14 @@ vi.mock('@/utils/releasePermalink', async importOriginal => {
 const CosmosView = (await import('./CosmosView.vue')).default;
 
 describe('CosmosView', () => {
+  beforeEach(() => {
+    HTMLMediaElement.prototype.play = vi.fn().mockResolvedValue(undefined);
+    HTMLMediaElement.prototype.pause = vi.fn();
+    HTMLMediaElement.prototype.load = vi.fn();
+  });
+
   afterEach(() => {
+    stop();
     overrides.findRelease = null;
     setFullscreenEnabled(false);
     Object.defineProperty(document, 'fullscreenElement', { value: null, configurable: true });
@@ -101,5 +113,46 @@ describe('CosmosView', () => {
 
     expect(wrapper.find('.cosmos').exists()).toBe(true);
     expect(wrapper.find('.cosmos__cover').exists()).toBe(false);
+  });
+
+  it('renders a playback control that starts the Cosmos track', async () => {
+    const wrapper = await mountView(CosmosView, '/cosmos');
+
+    const button = wrapper.find('.cosmos__playback');
+    expect(button.exists()).toBe(true);
+    expect(button.attributes('aria-label')).toContain('Play');
+
+    await button.trigger('click');
+    await flushPromises();
+
+    expect(usePlayer().currentTrack.value?.key).toBe(COSMOS_TRACK_KEY);
+  });
+
+  it('toggles playback while the Cosmos track is active', async () => {
+    await play(getReleaseAudio('cosmos'), 0);
+    getMediaElement().dispatchEvent(new Event('playing'));
+    const wrapper = await mountView(CosmosView, '/cosmos');
+    await flushPromises();
+
+    const button = wrapper.find('.cosmos__playback');
+    expect(button.attributes('aria-label')).toBe('Pause');
+
+    await button.trigger('click');
+
+    expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
+  });
+
+  it('feeds the field the audio time only while the Cosmos track is active', async () => {
+    const wrapper = await mountView(CosmosView, '/cosmos');
+    const timeSource = wrapper.findComponent(CosmosVisualiser).props('timeSource') as () => number | null;
+
+    expect(timeSource()).toBeNull();
+
+    await play(getReleaseAudio('cosmos'), 0);
+    await flushPromises();
+    expect(timeSource()).toBe(0);
+
+    seek(30);
+    expect(timeSource()).toBe(30);
   });
 });
