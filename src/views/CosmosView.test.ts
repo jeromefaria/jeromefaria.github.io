@@ -103,7 +103,7 @@ describe('CosmosView', () => {
     expect(wrapper.find('.cosmos__fullscreen').attributes('aria-label')).toBe('Exit fullscreen');
   });
 
-  it('omits the head image when the release has no cover art', async () => {
+  it('omits the WebGL fallback cover when the release has no cover art', async () => {
     const cosmos = releaseById.get('cosmos');
     expect(cosmos).toBeDefined();
     const { coverImage: _coverImage, ...withoutCover } = cosmos as Release & { coverImage: string };

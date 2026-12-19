@@ -11,7 +11,7 @@ import { useFullscreen } from '@/composables/useFullscreen';
 import { usePageHead } from '@/composables/usePageHead';
 import { usePlayer } from '@/composables/usePlayer';
 import { getReleaseAudio } from '@/data/audio';
-import { siteConfig } from '@/data/navigation';
+import { OG_CARD_DIMENSIONS, siteConfig } from '@/data/navigation';
 import { useLocalized } from '@/i18n/localized';
 import { useT } from '@/i18n/useT';
 import { hasCoverImage } from '@/types';
@@ -60,7 +60,8 @@ if (release) {
   usePageHead({
     title: head.title,
     description: head.description,
-    ...(head.image ? { image: head.image } : {}),
+    image: '/og-cosmos.jpg',
+    imageDimensions: OG_CARD_DIMENSIONS,
     schema: createReleaseSchema(release, current.value, `${siteConfig.url}${route.path}`),
   });
 }

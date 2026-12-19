@@ -69,6 +69,7 @@ public/og-cv.png
 public/og-writing-*.png
 public/og-live-*.jpg
 public/og-newsletter.png
+public/og-cosmos.jpg
 
 # Local, private notes — planning docs kept alongside the code but never published
 .notes/
