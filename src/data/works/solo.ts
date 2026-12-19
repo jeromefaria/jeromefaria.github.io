@@ -12,7 +12,7 @@ export const solo: WorksSection = {
         kind: 'music',
         mediums: ['Digital'],
         editions: [{ label: 'brqn', catalog: 'BRQN010' }],
-        released: '2026-12-25',
+        released: '2026-12-23',
       },
       tracklist: [
         { title: 'Cosmos' },
