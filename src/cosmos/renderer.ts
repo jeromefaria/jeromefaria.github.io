@@ -112,6 +112,9 @@ export const createCosmosRenderer = (gl: WebGL2RenderingContext): CosmosRenderer
   gl.uniform1f(gl.getUniformLocation(fieldProgram, 'uPaletteHigh'), PALETTE_HIGH);
   gl.uniform1f(gl.getUniformLocation(fieldProgram, 'uWarpStrength'), WARP_STRENGTH);
 
+  gl.useProgram(upscaleProgram);
+  gl.uniform1f(gl.getUniformLocation(upscaleProgram, 'uSourceAspect'), GEN_WIDTH / GEN_HEIGHT);
+
   const runPass = (program: WebGLProgram, sourceTexture: WebGLTexture, target: ColorTarget, axisSize: number): void => {
     gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer);
     gl.useProgram(program);

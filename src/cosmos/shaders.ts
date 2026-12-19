@@ -55,11 +55,16 @@ export const UPSCALE_FRAGMENT = `#version 300 es
 precision highp float;
 uniform sampler2D uSource;
 uniform vec2 uOutputSize;
+uniform float uSourceAspect;
 uniform float uDitherEnabled;
 out vec4 outColor;
 float hash21(vec2 point){ point = fract(point*vec2(123.34,456.21)); point += dot(point, point+45.32); return fract(point.x*point.y); }
 void main(){
-  vec2 texCoord = gl_FragCoord.xy / uOutputSize;
+  float outputAspect = uOutputSize.x / uOutputSize.y;
+  vec2 coverScale = outputAspect > uSourceAspect
+    ? vec2(1., uSourceAspect / outputAspect)
+    : vec2(outputAspect / uSourceAspect, 1.);
+  vec2 texCoord = (gl_FragCoord.xy / uOutputSize - .5) * coverScale + .5;
   vec3 color = texture(uSource, texCoord).rgb * 255.;
   if(uDitherEnabled > 0.5){
     color += hash21(gl_FragCoord.xy) + hash21(gl_FragCoord.xy+7.7) - 1.;
