@@ -54,9 +54,9 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: $header-height-desktop;
-    padding-top: 0;
-    padding-bottom: 0;
+    min-height: $header-height-desktop;
+    padding-top: $spacing-5;
+    padding-bottom: $spacing-8;
   }
 
   p {

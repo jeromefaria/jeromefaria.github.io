@@ -5,14 +5,16 @@ body:has(.cosmos) {
 
   .masthead {
     background: transparent;
-    transition: opacity $transition-base ease;
+    border: none;
+    transition: opacity $transition-base;
   }
 
   footer {
     position: relative;
     z-index: $z-masthead;
     background: transparent;
-    transition: opacity $transition-base ease;
+    border: none;
+    transition: opacity $transition-base;
   }
 }
 
