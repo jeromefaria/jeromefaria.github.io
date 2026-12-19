@@ -25,8 +25,6 @@ const loadRawTones = (): Promise<RawTones> => {
   return cachedTones;
 };
 
-const prefersReducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 export const useCosmosVisualiser = (
   canvasRef: Ref<HTMLCanvasElement | null>,
   options: CosmosVisualiserOptions = {},
@@ -40,6 +38,9 @@ export const useCosmosVisualiser = (
   let pieceDuration = 0;
   let startTimestamp = 0;
   let frameHandle = 0;
+  let motionQuery: MediaQueryList | null = null;
+
+  const prefersReducedMotion = (): boolean => motionQuery?.matches ?? false;
 
   const playheadSeconds = (): number => {
     if (timeSource) return timeSource();
@@ -83,6 +84,16 @@ export const useCosmosVisualiser = (
     else resume();
   };
 
+  const handleMotionPreference = (): void => {
+    if (!prefersReducedMotion()) {
+      resume();
+      return;
+    }
+
+    pause();
+    drawFrame();
+  };
+
   const handleResize = (): void => {
     if (!frameHandle) drawFrame();
   };
@@ -95,6 +106,7 @@ export const useCosmosVisualiser = (
       isSupported.value = false;
       return;
     }
+    motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     data = loadTones(await loadRawTones());
     constants = seedConstants(seed, data);
     pieceDuration = data.firstFrameCentreSeconds + (data.frameCount - 1) * data.hopSeconds;
@@ -105,12 +117,15 @@ export const useCosmosVisualiser = (
     else loop();
     document.addEventListener('visibilitychange', handleVisibility);
     window.addEventListener('resize', handleResize);
+    motionQuery.addEventListener('change', handleMotionPreference);
   };
 
   const stop = (): void => {
     pause();
     document.removeEventListener('visibilitychange', handleVisibility);
     window.removeEventListener('resize', handleResize);
+    motionQuery?.removeEventListener('change', handleMotionPreference);
+    motionQuery = null;
     renderer?.dispose();
     renderer = null;
   };

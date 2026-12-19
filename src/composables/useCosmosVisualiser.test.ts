@@ -28,12 +28,33 @@ const settle = async (): Promise<void> => {
   }
 };
 
+let motionChangeListeners: Array<() => void> = [];
+let reducedMotionMatches = false;
+
 const setReducedMotion = (matches: boolean): void => {
+  reducedMotionMatches = matches;
+  motionChangeListeners = [];
   window.matchMedia = ((query: string) => ({
-    matches, media: query, onchange: null,
-    addListener: () => {}, removeListener: () => {},
-    addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => true,
+    get matches() {
+      return reducedMotionMatches;
+    },
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: (_type: string, listener: () => void) => {
+      motionChangeListeners.push(listener);
+    },
+    removeEventListener: (_type: string, listener: () => void) => {
+      motionChangeListeners = motionChangeListeners.filter(entry => entry !== listener);
+    },
+    dispatchEvent: () => true,
   })) as unknown as typeof window.matchMedia;
+};
+
+const fireReducedMotionChange = (matches: boolean): void => {
+  reducedMotionMatches = matches;
+  for (const listener of [...motionChangeListeners]) listener();
 };
 
 const setVisibility = (state: DocumentVisibilityState): void => {
@@ -153,6 +174,25 @@ describe('useCosmosVisualiser', () => {
     setVisibility('hidden');
     setVisibility('visible');
     expect(requestFrame).not.toHaveBeenCalled();
+  });
+
+  it('freezes on a static frame when reduced motion turns on mid-session', async () => {
+    mountVisualiser();
+    await settle();
+    cancelFrame.mockClear();
+    const before = gl.drawArrays.mock.calls.length;
+    fireReducedMotionChange(true);
+    expect(cancelFrame).toHaveBeenCalled();
+    expect(gl.drawArrays.mock.calls.length).toBeGreaterThan(before);
+  });
+
+  it('resumes animating when reduced motion turns off mid-session', async () => {
+    setReducedMotion(true);
+    mountVisualiser();
+    await settle();
+    requestFrame.mockClear();
+    fireReducedMotionChange(false);
+    expect(requestFrame).toHaveBeenCalled();
   });
 
   it('reads the drift clock from a supplied time source', async () => {
