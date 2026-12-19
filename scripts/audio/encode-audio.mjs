@@ -145,7 +145,9 @@ const encode = (wav, cover, out, meta) => {
 
   execFileSync('ffmpeg', [
     '-hide_banner', '-nostats', '-y', ...inputs, ...maps, '-af', TRUE_PEAK_LIMITER,
-    '-c:a', 'aac', '-b:a', BITRATE, ...video, '-movflags', '+faststart',
+    // eslint-disable-next-line local/no-comments -- irreducible encoder gotcha
+    // aac_at (macOS AudioToolbox), not ffmpeg's native aac: native aac adds click artefacts to sustained pure-tone material (verified on Cosmos ~4:30); aac_at renders it clean
+    '-c:a', 'aac_at', '-b:a', BITRATE, ...video, '-movflags', '+faststart',
     '-metadata', `title=${meta.title}`, '-metadata', `artist=${meta.artist ?? ARTIST}`,
     '-metadata', `album_artist=${ARTIST}`,
     '-metadata', `album=${meta.album}`, '-metadata', `track=${meta.track}`,
