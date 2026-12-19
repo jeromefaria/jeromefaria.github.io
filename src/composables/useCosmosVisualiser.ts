@@ -1,10 +1,11 @@
 import type { Ref } from 'vue';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
-import type { RawTones, SeedConstants, TonesData } from '@/cosmos/field';
-import { DRIFT_OFFSET_SECONDS, frameUniforms, loadTones, seedConstants } from '@/cosmos/field';
+import type { SeedConstants, TonesData } from '@/cosmos/field';
+import { DRIFT_OFFSET_SECONDS, frameUniforms, seedConstants } from '@/cosmos/field';
 import type { CosmosRenderer } from '@/cosmos/renderer';
 import { createCosmosRenderer } from '@/cosmos/renderer';
+import { loadCosmosTones } from '@/cosmos/tonesSource';
 import { packFrameUniforms, packSeedUniforms } from '@/cosmos/uniforms';
 
 export interface CosmosVisualiserOptions {
@@ -17,13 +18,6 @@ export interface CosmosVisualiserOptions {
 export interface CosmosVisualiserControls {
   isSupported: Ref<boolean>;
 }
-
-let cachedTones: Promise<RawTones> | null = null;
-
-const loadRawTones = (): Promise<RawTones> => {
-  cachedTones ??= import('@/data/cosmos/tones.json').then(module => module.default as RawTones);
-  return cachedTones;
-};
 
 export const useCosmosVisualiser = (
   canvasRef: Ref<HTMLCanvasElement | null>,
@@ -108,7 +102,7 @@ export const useCosmosVisualiser = (
       return;
     }
     motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    data = loadTones(await loadRawTones());
+    data = await loadCosmosTones();
     constants = seedConstants(seed, data);
     pieceDuration = data.firstFrameCentreSeconds + (data.frameCount - 1) * data.hopSeconds;
     renderer = createCosmosRenderer(gl);

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
+import CosmosReveal from '@/components/CosmosReveal.vue';
 import CosmosVisualiser from '@/components/CosmosVisualiser.vue';
 import NotFound from '@/components/NotFound.vue';
 import ResponsivePicture from '@/components/ResponsivePicture.vue';
@@ -53,6 +54,12 @@ const fullscreenLabel = computed(() =>
   (fullscreen.isFullscreen.value ? t('cosmos.exitFullscreen') : t('cosmos.enterFullscreen')),
 );
 
+const revealed = ref(false);
+const revealLabel = computed(() => (revealed.value ? t('cosmos.hideTones') : t('cosmos.revealTones')));
+const toggleReveal = (): void => {
+  revealed.value = !revealed.value;
+};
+
 useChromeAutoHide();
 
 if (release) {
@@ -86,6 +93,11 @@ if (release) {
         </template>
       </CosmosVisualiser>
     </div>
+    <CosmosReveal
+      v-if="hasAudio"
+      :visible="revealed"
+      :time-source="fieldTime"
+    />
     <button
       v-if="hasAudio"
       type="button"
@@ -136,6 +148,29 @@ if (release) {
         <template v-else>
           <path d="M4 8V4h4M14 4h4v4M18 14v4h-4M8 18H4v-4" />
         </template>
+      </svg>
+    </button>
+    <button
+      v-if="hasAudio"
+      type="button"
+      class="cosmos__reveal-toggle"
+      :class="{ 'cosmos__reveal-toggle--solo': !fullscreen.isSupported.value }"
+      :aria-label="revealLabel"
+      :aria-pressed="revealed"
+      @click="toggleReveal"
+    >
+      <svg
+        class="cosmos__reveal-icon"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M4 7h11M4 12h16M4 17h7" />
       </svg>
     </button>
   </template>

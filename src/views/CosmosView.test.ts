@@ -142,6 +142,33 @@ describe('CosmosView', () => {
     expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
   });
 
+  it('renders the tone reveal hidden by default and toggles it on', async () => {
+    const wrapper = await mountView(CosmosView, '/cosmos');
+    await flushPromises();
+
+    const panel = wrapper.find('.cosmos__reveal');
+    const toggle = wrapper.find('.cosmos__reveal-toggle');
+    expect(panel.exists()).toBe(true);
+    expect(toggle.exists()).toBe(true);
+    expect(toggle.attributes('aria-label')).toBe('Reveal the tones');
+    expect(toggle.attributes('aria-pressed')).toBe('false');
+    expect(panel.classes()).not.toContain('cosmos__reveal--on');
+
+    await toggle.trigger('click');
+
+    expect(toggle.attributes('aria-label')).toBe('Hide the tones');
+    expect(toggle.attributes('aria-pressed')).toBe('true');
+    expect(wrapper.find('.cosmos__reveal').classes()).toContain('cosmos__reveal--on');
+  });
+
+  it('positions the reveal toggle on its own when fullscreen is unavailable', async () => {
+    setFullscreenEnabled(false);
+    const wrapper = await mountView(CosmosView, '/cosmos');
+    await flushPromises();
+
+    expect(wrapper.find('.cosmos__reveal-toggle--solo').exists()).toBe(true);
+  });
+
   it('feeds the field the audio time only while the Cosmos track is active', async () => {
     const wrapper = await mountView(CosmosView, '/cosmos');
     const timeSource = wrapper.findComponent(CosmosVisualiser).props('timeSource') as () => number | null;

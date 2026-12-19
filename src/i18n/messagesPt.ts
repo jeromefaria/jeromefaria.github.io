@@ -94,6 +94,8 @@ export const pt: MessageSchema = {
   cosmos: {
     enterFullscreen: 'Ver em ecrã inteiro',
     exitFullscreen: 'Sair do ecrã inteiro',
+    revealTones: 'Revelar os tons',
+    hideTones: 'Ocultar os tons',
     metaDescription: 'Uma Dream House virtual para La Monte Young — um campo contínuo de luz e som onde se entra e se permanece, afinado às suas ressonâncias em entoação justa.',
   },
   lightbox: {

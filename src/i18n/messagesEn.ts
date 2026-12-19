@@ -92,6 +92,8 @@ export const en = {
   cosmos: {
     enterFullscreen: 'Enter fullscreen',
     exitFullscreen: 'Exit fullscreen',
+    revealTones: 'Reveal the tones',
+    hideTones: 'Hide the tones',
     metaDescription: 'A virtual Dream House for La Monte Young — an always-running field of light and tone you enter and dwell in, tuned to his just-intonation drones.',
   },
   lightbox: {

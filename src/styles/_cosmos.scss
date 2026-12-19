@@ -24,7 +24,8 @@ body:has(.cosmos) {
 }
 
 .cosmos__fullscreen,
-.cosmos__playback {
+.cosmos__playback,
+.cosmos__reveal-toggle {
   position: fixed;
   bottom: calc(#{$spacing-4} + env(safe-area-inset-bottom, 0px));
   z-index: $z-cosmos-control;
@@ -53,16 +54,66 @@ body:has(.cosmos) {
   left: calc(#{$spacing-4} + env(safe-area-inset-left, 0px));
 }
 
+.cosmos__reveal-toggle {
+  right: calc(#{$spacing-4} + #{$touch-target-min} + #{$spacing-2} + env(safe-area-inset-right, 0px));
+  color: var(--text-overlay-muted);
+
+  &[aria-pressed='true'] {
+    color: var(--text-overlay);
+  }
+}
+
+.cosmos__reveal-toggle--solo {
+  right: calc(#{$spacing-4} + env(safe-area-inset-right, 0px));
+}
+
 .cosmos__fullscreen-icon,
-.cosmos__playback-icon {
+.cosmos__playback-icon,
+.cosmos__reveal-icon {
   filter: drop-shadow(0 1px 3px rgb(0 0 0 / 55%));
+}
+
+.cosmos__reveal {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: $z-cosmos-control - 1;
+  padding: $spacing-4 $spacing-4 calc(#{$touch-target-min} + #{$spacing-4} * 2 + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(5 2 16 / 90%) 55%, rgb(5 2 16 / 0%));
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity $transition-base, transform $transition-base;
+}
+
+.cosmos__reveal--on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cosmos__reveal-canvas {
+  display: block;
+  width: 100%;
+  height: 92px;
+}
+
+.cosmos__reveal-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: $spacing-2;
+  font-size: $font-size-xs;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-overlay-muted);
+  letter-spacing: $letter-spacing-wide;
 }
 
 body.cosmos-chrome-idle {
   .masthead,
   footer,
   .cosmos__fullscreen,
-  .cosmos__playback {
+  .cosmos__playback,
+  .cosmos__reveal-toggle {
     pointer-events: none;
     opacity: 0;
   }
@@ -73,7 +124,9 @@ body.cosmos-chrome-idle {
     .masthead,
     footer,
     .cosmos__fullscreen,
-    .cosmos__playback {
+    .cosmos__playback,
+    .cosmos__reveal-toggle,
+    .cosmos__reveal {
       transition: none;
     }
   }
@@ -82,7 +135,8 @@ body.cosmos-chrome-idle {
     .masthead,
     footer,
     .cosmos__fullscreen,
-    .cosmos__playback {
+    .cosmos__playback,
+    .cosmos__reveal-toggle {
       pointer-events: auto;
       opacity: 1;
     }
