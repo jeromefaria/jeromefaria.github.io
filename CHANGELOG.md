@@ -34,6 +34,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Fixes
 
+- **masthead:** Carry nav open-state in critical CSS so dev mobile menu opens ([#657](https://github.com/jeromefaria/jeromefaria.github.io/pull/657))
 - Fix Fim de Emissão #45 presenter and Jejum #45 poster credit ([#651](https://github.com/jeromefaria/jeromefaria.github.io/pull/651))
 - **seo:** Emit a full, clean description on every MusicEvent ([#595](https://github.com/jeromefaria/jeromefaria.github.io/pull/595))
 
