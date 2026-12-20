@@ -33,6 +33,7 @@ footer p{margin:0}
 .masthead-controls{display:flex;align-items:center;gap:1rem}
 @media(min-width:768px){.masthead-controls{display:none}}
 .nav{display:none;width:100%;border-top:1px solid var(--color-border-subtle)}
+.nav--open,.nav--closing{display:block}
 @media(min-width:768px){.nav{display:flex;width:auto;flex-direction:row;align-items:center;gap:1.25rem;border-top:none}}
 .nav__inner{display:flex;flex-direction:column;gap:.25rem;padding-top:1rem;opacity:0}
 @media(min-width:768px){.nav__inner{display:contents;padding-top:0;opacity:1}}
