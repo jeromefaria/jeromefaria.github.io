@@ -76,22 +76,22 @@
     "tmp": "^0.2.4"
   },
   "dependencies": {
-    "marked": "^18.4.1",
-    "vue": "^3.5.47",
-    "vue-i18n": "^11.4.29",
-    "vue-router": "^5.7.1"
+    "marked": "^18.4.2",
+    "vue": "^3.5.48",
+    "vue-i18n": "^11.5.2",
+    "vue-router": "^5.7.6"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.2",
-    "@fontsource/inter": "^5.3.1",
-    "@lhci/cli": "^0.17.0",
-    "@playwright/test": "^1.66.0",
+    "@fontsource/inter": "^5.3.2",
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
-    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
     "@typescript-eslint/parser": "^8.51.0",
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.0.0",
     "@vue/test-utils": "^2.6.0",
@@ -100,8 +100,8 @@
     "eslint": "^10.17.0",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "eslint-plugin-vue": "^10.13.0",
-    "exiftool-vendored": "^39.5.0",
-    "fontkit": "^3.0.0",
+    "exiftool-vendored": "^39.6.0",
+    "fontkit": "^3.1.1",
     "git-cliff": "^2.14.2",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
@@ -115,10 +115,10 @@
     "stylelint-order": "^9.0.0",
     "subset-font": "^2.10.0",
     "typescript": "^5.9.3",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "vite-plugin-image-optimizer": "^2.0.3",
     "vite-ssg": "^29.0.0",
     "vitest": "^5.0.0",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.3"
   }
 }
