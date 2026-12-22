@@ -50,6 +50,9 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Build & CI
 
+- **deps-dev:** Bump sass from 1.109.0 to 2.2.0 ([#661](https://github.com/jeromefaria/jeromefaria.github.io/pull/661))
+- **deps-dev:** Bump the worker-minor-patch group ([#659](https://github.com/jeromefaria/jeromefaria.github.io/pull/659))
+- **deps:** Bump the github-actions group with 3 updates ([#658](https://github.com/jeromefaria/jeromefaria.github.io/pull/658))
 - **deps-dev:** Bump the worker-minor-patch group ([#656](https://github.com/jeromefaria/jeromefaria.github.io/pull/656))
 - **deps:** Bump the npm-minor-patch group across 1 directory with 15 updates ([#655](https://github.com/jeromefaria/jeromefaria.github.io/pull/655))
 - **deps-dev:** Bump the worker-minor-patch group across 1 directory with 2 updates ([#649](https://github.com/jeromefaria/jeromefaria.github.io/pull/649))
