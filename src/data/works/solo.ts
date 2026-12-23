@@ -11,6 +11,7 @@ export const solo: WorksSection = {
       coverImage: '/images/cosmos.jpg',
       visualiserPath: '/cosmos',
       bandcampUrl: 'https://jeromefaria.bandcamp.com/album/cosmos',
+      soundcloudUrl: 'https://soundcloud.com/jeromefaria/sets/cosmos',
       meta: {
         kind: 'music',
         mediums: ['Digital'],
