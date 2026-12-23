@@ -7,6 +7,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Newsletter
 
+- Release, visualiser, essay, and newsletter ([#662](https://github.com/jeromefaria/jeromefaria.github.io/pull/662))
 - Publish the 2026 recap newsletter ([#646](https://github.com/jeromefaria/jeromefaria.github.io/pull/646))
 - Newsletter block rendering — type-aware CTAs and per-run headers ([#643](https://github.com/jeromefaria/jeromefaria.github.io/pull/643))
 - Surface wrangler's real D1 error, not the config warning ([#642](https://github.com/jeromefaria/jeromefaria.github.io/pull/642))
