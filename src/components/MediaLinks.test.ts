@@ -10,7 +10,7 @@ const poster: LightboxItem = { type: 'image', src: '/poster.jpg', alt: 'Poster' 
 const video: LightboxItem = { type: 'video', url: 'https://v', title: 'V', platform: 'youtube' };
 
 const mountLinks = (
-  props: Partial<{ images: LightboxItem[]; posters: LightboxItem[]; videos: LightboxItem[]; imageLabel: string; sourceId: string; downloadUrl: string; notesHref: string }>,
+  props: Partial<{ images: LightboxItem[]; posters: LightboxItem[]; videos: LightboxItem[]; imageLabel: string; sourceId: string; downloadUrl: string; notesHref: string; visualiserHref: string }>,
 ) => mount(MediaLinks, {
   props: { images: [], videos: [], imageLabel: 'Gallery', sourceId: 'ev-1', ...props },
   global: { stubs: { RouterLink: RouterLinkStub } },
@@ -66,9 +66,10 @@ describe('MediaLinks', () => {
       videos: [video],
       downloadUrl: 'https://jeromefaria.bandcamp.com/album/altar',
       notesHref: '/writing/2504',
+      visualiserHref: '/cosmos',
     }).findAll('button, a').map(control => control.text());
 
-    expect(labels).toEqual(['Download', 'Gallery', 'Notes', 'Poster', 'Video']);
+    expect(labels).toEqual(['Download', 'Enter', 'Gallery', 'Notes', 'Poster', 'Video']);
   });
 
   it('renders a download link as a new-tab external anchor when a URL is given', () => {
@@ -92,6 +93,13 @@ describe('MediaLinks', () => {
 
     expect(link.text()).toBe('Notes');
     expect(link.props('to')).toBe('/writing/2504');
+  });
+
+  it('renders an Enter link to the visualiser as an internal RouterLink', () => {
+    const link = mountLinks({ visualiserHref: '/cosmos' }).findComponent(RouterLinkStub);
+
+    expect(link.text()).toBe('Enter');
+    expect(link.props('to')).toBe('/cosmos');
   });
 
   it('renders nothing when there are neither media, a download URL, nor notes', () => {

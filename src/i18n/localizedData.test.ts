@@ -59,7 +59,7 @@ const SAME_ACROSS_LOCALES = new Set([
   'pageMeta.writing.title',
   'worksData.solo.title',
   'worksData.nny.title',
-  'worksData.solo.items[1].credits.note',
+  'worksData.solo.items[2].credits.note',
   'techRider.sections[5].title',
   'privacyContent.sections[1].heading',
 ]);

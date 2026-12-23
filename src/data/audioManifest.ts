@@ -53,4 +53,7 @@ export const audioManifest: Record<string, AudioTrack[]> = {
     { key: 'CCA035/04-a.m4a', title: 'A', duration: 507, artist: 'NOx', artwork: '/images/tracks/altar.jpg' },
     { key: 'CCA035/05-r.m4a', title: 'R', duration: 625, artist: 'NOx', artwork: '/images/tracks/altar.jpg' },
   ],
+  'cosmos': [
+    { key: 'BRQN010/01-cosmos.m4a', title: 'Cosmos', duration: 1848 },
+  ],
 };

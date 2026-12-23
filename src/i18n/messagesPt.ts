@@ -59,6 +59,7 @@ export const pt: MessageSchema = {
     videoUnavailable: 'Não é possível mostrar este vídeo.',
     download: 'Descarregar',
     notes: 'Notas',
+    enter: 'Entrar',
     view: 'Ver {label}',
     downloadAria: 'Descarregar esta edição do Bandcamp (abre num novo separador)',
     photoBy: 'Foto de',
@@ -90,6 +91,13 @@ export const pt: MessageSchema = {
     statusLoading: 'A carregar: {title}',
     statusPaused: 'Em pausa: {title}',
     bandcampTitle: '{title} — leitor Bandcamp',
+  },
+  cosmos: {
+    enterFullscreen: 'Ver em ecrã inteiro',
+    exitFullscreen: 'Sair do ecrã inteiro',
+    revealTones: 'Revelar os tons',
+    hideTones: 'Ocultar os tons',
+    metaDescription: 'Uma Dream House virtual para La Monte Young — um campo contínuo de luz e som onde se entra e se permanece, afinado às suas ressonâncias em entoação justa.',
   },
   lightbox: {
     imageLabel: 'Imagem {index} de {total}',
@@ -206,6 +214,8 @@ export const pt: MessageSchema = {
       Recent: 'Recentes',
     },
     home: 'Início',
+    cosmos: 'Cosmos',
+    cosmosSubtitle: 'Uma Dream House virtual',
     pressKit: 'Dossier de Imprensa',
     cv: 'CV',
     copyright: 'Direitos de autor',
@@ -232,6 +242,7 @@ export const pt: MessageSchema = {
     stopPlayback: 'Parar reprodução',
     kw: {
       home: 'início principal índice',
+      cosmos: 'cosmos visualizador generativo drone la monte young dream house entoação justa well-tuned piano concerto ao vivo webgl',
       worksSection: 'obras',
       works: 'discografia edições música álbuns',
       live: 'concertos actuações espectáculos',

@@ -38,6 +38,7 @@ const routeCommands = (t: TranslateFn): Command[] =>
       kind: 'navigate',
       id: `nav:${String(route.name)}`,
       title: t(palette.title),
+      ...(palette.subtitle ? { subtitle: t(palette.subtitle) } : {}),
       keywords: words(t(palette.keywords)),
       group: 'Navigate',
       to: route.path,

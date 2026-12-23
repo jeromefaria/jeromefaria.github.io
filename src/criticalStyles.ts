@@ -5,7 +5,7 @@ export const criticalStyles = `
 :root{--color-bg:#fff;--color-text:#000;--color-text-secondary:#444;--color-text-muted:#767676;--color-border:#ddd;--color-border-subtle:#eee;--color-link:#000;--color-link-hover:#595959}
 [data-theme=dark]{--color-bg:#000;--color-text:#fff;--color-text-secondary:#bbb;--color-text-muted:#a3a3a3;--color-border:#333;--color-border-subtle:#222;--color-link:#fff;--color-link-hover:#a3a3a3}
 *,*:before,*:after{box-sizing:border-box}
-html{font-size:18px}
+html{font-size:16px}
 body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:.875rem;line-height:1.6;color:var(--color-text);background-color:var(--color-bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"kern" 1,"liga" 1;overflow-x:hidden}
 a{color:var(--color-link);text-decoration:none}
 h1{font-size:1.375rem;margin:0 0 1rem;font-weight:400;line-height:1.4;color:var(--color-text)}
@@ -22,6 +22,10 @@ footer p{margin:0}
 @media(min-width:480px){.footer__nav{gap:.5rem}}
 .footer__nav a{color:var(--color-text-muted);padding:.5rem .25rem;min-height:2.75rem;min-width:2.75rem;display:inline-flex;align-items:center;justify-content:center}
 @media(min-width:480px){.footer__nav a{padding:.5rem .75rem}}
+@media(min-width:768px){footer{display:flex;align-items:center;justify-content:center;height:68px;padding-top:0;padding-bottom:0}}
+@media(min-width:768px){.footer__content{flex-direction:row;gap:1.5rem}}
+@media(min-width:768px){.footer__nav{flex-wrap:nowrap;gap:1.25rem}}
+@media(min-width:768px){.footer__nav a{min-width:auto;min-height:auto;padding:0}}
 .masthead{position:sticky;top:0;z-index:100;background:var(--color-bg);padding:1rem 1.25rem;padding-top:max(1rem,env(safe-area-inset-top,0px));padding-right:max(1.25rem,env(safe-area-inset-right,0px));padding-left:max(1.25rem,env(safe-area-inset-left,0px));border-bottom:1px solid var(--color-border)}
 @media(min-width:768px){.masthead{padding:1.5rem 2rem;padding-top:max(1.5rem,env(safe-area-inset-top,0px));padding-right:max(2rem,env(safe-area-inset-right,0px));padding-left:max(2rem,env(safe-area-inset-left,0px))}}
 .masthead-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;width:100%}

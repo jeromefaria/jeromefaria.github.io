@@ -57,6 +57,7 @@ export const en = {
     videoUnavailable: 'This video cannot be displayed.',
     download: 'Download',
     notes: 'Notes',
+    enter: 'Enter',
     view: 'View {label}',
     downloadAria: 'Download this release from Bandcamp (opens in a new tab)',
     photoBy: 'Photo by',
@@ -88,6 +89,13 @@ export const en = {
     statusLoading: 'Loading: {title}',
     statusPaused: 'Paused: {title}',
     bandcampTitle: '{title} — Bandcamp player',
+  },
+  cosmos: {
+    enterFullscreen: 'Enter fullscreen',
+    exitFullscreen: 'Exit fullscreen',
+    revealTones: 'Reveal the tones',
+    hideTones: 'Hide the tones',
+    metaDescription: 'A virtual Dream House for La Monte Young — an always-running field of light and tone you enter and dwell in, tuned to his just-intonation drones.',
   },
   lightbox: {
     imageLabel: 'Image {index} of {total}',
@@ -204,6 +212,8 @@ export const en = {
       Recent: 'Recent',
     },
     home: 'Home',
+    cosmos: 'Cosmos',
+    cosmosSubtitle: 'A Virtual Dream House',
     pressKit: 'Press Kit',
     cv: 'CV',
     copyright: 'Copyright',
@@ -230,6 +240,7 @@ export const en = {
     stopPlayback: 'Stop playback',
     kw: {
       home: 'start index',
+      cosmos: 'cosmos visualiser visualizer generative drone la monte young dream house just intonation well-tuned piano live set webgl',
       worksSection: 'works',
       works: 'discography releases music albums',
       live: 'shows concerts performances gigs',

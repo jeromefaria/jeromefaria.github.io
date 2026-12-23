@@ -2,6 +2,13 @@ import type { Essay } from '@/types/writing';
 
 export const essays: Essay[] = [
   {
+    slug: 'cosmos',
+    title: 'Cosmos',
+    date: '2026-12-23',
+    tagline: 'A virtual Dream House for La Monte Young',
+    description: 'Turning an improvised set in La Monte Young\'s tunings into a field of light that is honestly the music — a Dream House you can step into in a browser.',
+  },
+  {
     slug: 'the-internet-forgets',
     title: 'The Internet Forgets',
     date: '2026-09-28',

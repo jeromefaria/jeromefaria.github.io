@@ -5,6 +5,7 @@ export const plainCreditsGolden: Record<string, string> = {
   'aragao': 'Direction: Sara Gonçalves. Text: Rui Zink. Set design: José Manuel Castanheira. Video: Filipe Ferraz. Music and live interpretation: Jerome Faria.',
   'caligari': 'Music by Jerome Faria. Performed by Jerome Faria and Nuno Filipe.',
   'caligari-album': 'Music by Jerome Faria. Cover: a still from the film (Robert Wiene, 1920), in the public domain.',
+  cosmos: 'Performed by Jerome Faria. For La Monte Young, in his tunings from "The Second Dream of the High-Tension Line Stepdown Transformer" and "The Well-Tuned Piano".',
   'coil': 'Music by Jerome Faria. Recorded, mixed, and mastered at Human Error Labs. Artwork by Louie de Bettencourt.',
   'contraplacado': 'Music by Jerome Faria, reinterpreting "Contraplacado" by Aires. Photography by NASA, ESA, CSA, STScI.',
   'depolarized': 'Music and artwork by Jerome Faria and Nelson P. Ferreira.',

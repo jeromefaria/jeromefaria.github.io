@@ -5,6 +5,35 @@ export const solo: WorksSection = {
   id: 'solo',
   items: [
     {
+      id: 'cosmos',
+      title: 'Cosmos',
+      bandcampId: '1971706361',
+      coverImage: '/images/cosmos.jpg',
+      visualiserPath: '/cosmos',
+      bandcampUrl: 'https://jeromefaria.bandcamp.com/album/cosmos',
+      meta: {
+        kind: 'music',
+        mediums: ['Digital'],
+        editions: [{ label: 'brqn', catalog: 'BRQN010' }],
+        released: '2026-12-23',
+      },
+      tracklist: [
+        { title: 'Cosmos' },
+      ],
+      credits: {
+        style: 'by',
+        clauses: [{ role: 'performed', of: 'Jerome Faria' }],
+        note: { en: 'For La Monte Young, in his tunings from "The Second Dream of the High-Tension Line Stepdown Transformer" and "The Well-Tuned Piano"', pt: 'Para La Monte Young, nas suas afinações de "The Second Dream of the High-Tension Line Stepdown Transformer" e "The Well-Tuned Piano"' },
+      },
+      videos: [
+        {
+          url: 'https://www.youtube-nocookie.com/embed/A2BIjI40hd8',
+          platform: 'youtube',
+          title: { en: 'A Virtual Dream House', pt: 'Uma Dream House virtual' },
+        },
+      ],
+    },
+    {
       id: 'contraplacado',
       title: 'Contraplacado',
       bandcampId: '219697804',

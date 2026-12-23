@@ -88,6 +88,14 @@ const RELEASES = [
     ],
   },
   {
+    releaseId: 'cosmos', catalog: 'BRQN010',
+    root: join(process.env.HOME ?? '', 'Library', 'Mobile Documents', 'com~apple~CloudDocs', 'Documents'),
+    folder: '2. Project', cover: 'public/images/cosmos.jpg', album: 'Cosmos', year: 2026,
+    tracks: [
+      { file: '261217-224658_Tr34_master.WAV', title: 'Cosmos' },
+    ],
+  },
+  {
     releaseId: 'altar', catalog: 'CCA035',
     root: '/Volumes/Audio/Audio/Projects/Collaborations',
     folder: 'NOx/ALTAR',
@@ -137,7 +145,9 @@ const encode = (wav, cover, out, meta) => {
 
   execFileSync('ffmpeg', [
     '-hide_banner', '-nostats', '-y', ...inputs, ...maps, '-af', TRUE_PEAK_LIMITER,
-    '-c:a', 'aac', '-b:a', BITRATE, ...video, '-movflags', '+faststart',
+    // eslint-disable-next-line local/no-comments -- irreducible encoder gotcha
+    // aac_at (macOS AudioToolbox), not ffmpeg's native aac: native aac adds click artefacts to sustained pure-tone material (verified on Cosmos ~4:30); aac_at renders it clean
+    '-c:a', 'aac_at', '-b:a', BITRATE, ...video, '-movflags', '+faststart',
     '-metadata', `title=${meta.title}`, '-metadata', `artist=${meta.artist ?? ARTIST}`,
     '-metadata', `album_artist=${ARTIST}`,
     '-metadata', `album=${meta.album}`, '-metadata', `track=${meta.track}`,
@@ -175,7 +185,9 @@ const run = async () => {
 
   for (const release of releases) {
     const folder = join(release.root ?? SOURCE_ROOT, release.folder);
-    const cover = ['cover.jpg', 'cover.png'].map(name => join(folder, name)).find(existsSync) ?? null;
+    const cover = release.cover
+      ? join(REPO_ROOT, release.cover)
+      : ['cover.jpg', 'cover.png'].map(name => join(folder, name)).find(existsSync) ?? null;
     manifest[release.releaseId] = [];
 
     release.tracks.forEach((track, index) => {
