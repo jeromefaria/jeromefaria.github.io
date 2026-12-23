@@ -9,6 +9,7 @@ export const solo: WorksSection = {
       title: 'Cosmos',
       coverImage: '/images/cosmos.jpg',
       visualiserPath: '/cosmos',
+      bandcampUrl: 'https://jeromefaria.bandcamp.com/album/cosmos',
       meta: {
         kind: 'music',
         mediums: ['Digital'],
