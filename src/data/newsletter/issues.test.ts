@@ -9,6 +9,7 @@ describe('newsletter issues registry', () => {
   it('exposes the published issues by id', () => {
     expect(newsletterIssues.length).toBeGreaterThan(0);
     expect(issueById('straight-line')?.subject).toBe('Draw a Straight Line and Follow It');
+    expect(issueById('cosmos')?.subject).toBe('Cosmos — a record and a room');
     expect(issueById('anything')).toBeUndefined();
   });
 

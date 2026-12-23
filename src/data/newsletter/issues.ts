@@ -1,3 +1,4 @@
+import { issue as cosmos } from './issues/cosmos.ts';
 import { issue as straightLine } from './issues/straight-line.ts';
 import type { NewsletterIssue } from './types.ts';
 
@@ -17,7 +18,7 @@ export const byNewestFirst = (a: NewsletterIssue, b: NewsletterIssue): number =>
 export const findIssue = (issues: NewsletterIssue[], id: string): NewsletterIssue | undefined =>
   issues.find(issue => issue.id === id);
 
-const issues: NewsletterIssue[] = [straightLine];
+const issues: NewsletterIssue[] = [straightLine, cosmos];
 
 export const newsletterIssues: NewsletterIssue[] = assertUniqueIds(issues.sort(byNewestFirst));
 
