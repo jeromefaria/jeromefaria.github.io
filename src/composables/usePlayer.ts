@@ -23,6 +23,7 @@ const index = ref(-1);
 const currentTime = ref(0);
 const duration = ref(0);
 const error = ref<string | null>(null);
+const loop = ref(false);
 
 const currentTrack = computed<AudioTrack | null>(() => queue.value[index.value] ?? null);
 const hasNext = computed(() => index.value < queue.value.length - 1);
@@ -95,6 +96,7 @@ const ensureElement = (): HTMLAudioElement => {
 
   const media = new Audio();
   media.preload = 'metadata';
+  media.loop = loop.value;
 
   // eslint-disable-next-line local/no-comments -- non-obvious gotcha
   // stop() pauses then discards the element without detaching listeners, so a queued event (notably the pause that element.pause() schedules) can fire on the dead element afterwards; ignore anything from an element that is no longer current.
@@ -246,6 +248,11 @@ export const toggle = (): void => {
   void resume();
 };
 
+export const setLoop = (enabled: boolean): void => {
+  loop.value = enabled;
+  if (element) element.loop = enabled;
+};
+
 export const next = async (): Promise<void> => {
   if (!hasNext.value) {
     status.value = 'ended';
@@ -312,6 +319,7 @@ interface PlayerApi {
   currentTime: Readonly<Ref<number>>;
   duration: Readonly<Ref<number>>;
   error: Readonly<Ref<string | null>>;
+  loop: Readonly<Ref<boolean>>;
   hasNext: ComputedRef<boolean>;
   hasPrevious: ComputedRef<boolean>;
   isPlaying: ComputedRef<boolean>;
@@ -329,6 +337,7 @@ interface PlayerApi {
   pause: typeof pause;
   resume: typeof resume;
   toggle: typeof toggle;
+  setLoop: typeof setLoop;
   next: typeof next;
   previous: typeof previous;
   seek: typeof seek;
@@ -347,6 +356,7 @@ export const usePlayer = (): PlayerApi => ({
   currentTime: readonly(currentTime),
   duration: readonly(duration),
   error: readonly(error),
+  loop: readonly(loop),
   hasNext,
   hasPrevious,
   isPlaying,
@@ -364,6 +374,7 @@ export const usePlayer = (): PlayerApi => ({
   pause,
   resume,
   toggle,
+  setLoop,
   next,
   previous,
   seek,

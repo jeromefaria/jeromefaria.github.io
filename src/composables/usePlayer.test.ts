@@ -61,6 +61,28 @@ describe('usePlayer', () => {
     expect(playMock).toHaveBeenCalledTimes(2);
   });
 
+  it('toggles native loop on the active element', async () => {
+    await mod.play(TRACKS);
+    const api = mod.usePlayer();
+
+    api.setLoop(true);
+    expect(mod.getMediaElement().loop).toBe(true);
+    expect(api.loop.value).toBe(true);
+
+    api.setLoop(false);
+    expect(mod.getMediaElement().loop).toBe(false);
+    expect(api.loop.value).toBe(false);
+  });
+
+  it('carries the loop intent onto a newly created element', async () => {
+    const api = mod.usePlayer();
+    api.setLoop(true);
+    expect(api.loop.value).toBe(true);
+
+    await mod.play(TRACKS);
+    expect(mod.getMediaElement().loop).toBe(true);
+  });
+
   it('advances tracks and ends at the queue tail', async () => {
     await mod.play(TRACKS, 0);
     const api = mod.usePlayer();
