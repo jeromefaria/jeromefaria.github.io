@@ -26,6 +26,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Features
 
+- **cosmos:** Add the SoundCloud link to the release ([#663](https://github.com/jeromefaria/jeromefaria.github.io/pull/663))
 - **epk:** Add a biography & timeline dossier download ([#611](https://github.com/jeromefaria/jeromefaria.github.io/pull/611))
 
 ### Content
