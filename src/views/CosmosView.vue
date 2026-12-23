@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 
 import CosmosReveal from '@/components/CosmosReveal.vue';
@@ -25,12 +25,15 @@ const t = useT();
 const seed = useCosmosSeed();
 const release = findRelease('cosmos');
 
-const { currentTrack, currentTime, isPlaying, play, toggle } = usePlayer();
+const { currentTrack, currentTime, isPlaying, play, toggle, setLoop } = usePlayer();
 const cosmosTracks = getReleaseAudio('cosmos');
 const hasAudio = cosmosTracks.length > 0;
 
 const isCosmosTrack = computed(() => cosmosTracks.some(track => track.key === currentTrack.value?.key));
 const isCosmosPlaying = computed(() => isCosmosTrack.value && isPlaying.value);
+
+watch(isCosmosTrack, active => setLoop(active), { immediate: true });
+onBeforeUnmount(() => setLoop(false));
 
 const fieldTime = (): number | null => (isCosmosTrack.value ? currentTime.value : null);
 

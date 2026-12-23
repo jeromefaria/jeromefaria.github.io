@@ -2,7 +2,7 @@ import { flushPromises } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import CosmosVisualiser from '@/components/CosmosVisualiser.vue';
-import { getMediaElement, play, seek, stop, usePlayer } from '@/composables/usePlayer';
+import { getMediaElement, play, seek, setLoop, stop, usePlayer } from '@/composables/usePlayer';
 import { getReleaseAudio } from '@/data/audio';
 import { releaseById } from '@/data/works';
 import { mountView } from '@/test-support/viewHarness';
@@ -37,6 +37,7 @@ describe('CosmosView', () => {
 
   afterEach(() => {
     stop();
+    setLoop(false);
     overrides.findRelease = null;
     setFullscreenEnabled(false);
     Object.defineProperty(document, 'fullscreenElement', { value: null, configurable: true });
@@ -167,6 +168,32 @@ describe('CosmosView', () => {
     await flushPromises();
 
     expect(wrapper.find('.cosmos__reveal-toggle--solo').exists()).toBe(true);
+  });
+
+  it('loops the Cosmos track while the visualiser is open', async () => {
+    await play(getReleaseAudio('cosmos'), 0);
+    await mountView(CosmosView, '/cosmos');
+    await flushPromises();
+
+    expect(getMediaElement().loop).toBe(true);
+  });
+
+  it('stops looping when the visualiser is left', async () => {
+    await play(getReleaseAudio('cosmos'), 0);
+    const wrapper = await mountView(CosmosView, '/cosmos');
+    await flushPromises();
+    expect(getMediaElement().loop).toBe(true);
+
+    wrapper.unmount();
+
+    expect(getMediaElement().loop).toBe(false);
+  });
+
+  it('does not loop when no Cosmos track is playing', async () => {
+    await mountView(CosmosView, '/cosmos');
+    await flushPromises();
+
+    expect(getMediaElement().loop).toBe(false);
   });
 
   it('feeds the field the audio time only while the Cosmos track is active', async () => {
