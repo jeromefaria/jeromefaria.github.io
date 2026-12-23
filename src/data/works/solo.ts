@@ -24,6 +24,13 @@ export const solo: WorksSection = {
         clauses: [{ role: 'performed', of: 'Jerome Faria' }],
         note: { en: 'For La Monte Young, in his tunings from "The Second Dream of the High-Tension Line Stepdown Transformer" and "The Well-Tuned Piano"', pt: 'Para La Monte Young, nas suas afinações de "The Second Dream of the High-Tension Line Stepdown Transformer" e "The Well-Tuned Piano"' },
       },
+      videos: [
+        {
+          url: 'https://www.youtube-nocookie.com/embed/A2BIjI40hd8',
+          platform: 'youtube',
+          title: { en: 'A Virtual Dream House', pt: 'Uma Dream House virtual' },
+        },
+      ],
     },
     {
       id: 'contraplacado',
