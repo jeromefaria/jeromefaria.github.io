@@ -34,8 +34,13 @@ const isCosmosPlaying = computed(() => isCosmosTrack.value && isPlaying.value);
 
 const fieldTime = (): number | null => (isCosmosTrack.value ? currentTime.value : null);
 
+const releaseTitle = release?.title ?? '';
+const playContext = release
+  ? { album: release.title, ...(hasCoverImage(release) ? { artwork: release.coverImage } : {}) }
+  : {};
+
 const playbackLabel = computed(() =>
-  (isCosmosPlaying.value ? t('player.pause') : t('player.playTitle', { title: release?.title ?? '' })));
+  (isCosmosPlaying.value ? t('player.pause') : t('player.playTitle', { title: releaseTitle })));
 
 const startOrToggle = (): void => {
   if (isCosmosTrack.value) {
@@ -43,10 +48,7 @@ const startOrToggle = (): void => {
     return;
   }
 
-  const context = release
-    ? { album: release.title, ...(hasCoverImage(release) ? { artwork: release.coverImage } : {}) }
-    : {};
-  void play(cosmosTracks, 0, context);
+  void play(cosmosTracks, 0, playContext);
 };
 
 const fullscreen = useFullscreen();
