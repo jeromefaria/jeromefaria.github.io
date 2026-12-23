@@ -23,6 +23,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Audio player
 
+- **cosmos:** Loop the audio while the visualiser is open ([#665](https://github.com/jeromefaria/jeromefaria.github.io/pull/665))
 - Correct the generator path in the audio manifest header ([#599](https://github.com/jeromefaria/jeromefaria.github.io/pull/599))
 
 ### Features
