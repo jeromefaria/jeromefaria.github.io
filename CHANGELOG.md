@@ -7,6 +7,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Newsletter
 
+- **seo:** Newsletter issue JSON-LD + preview-artifact guard (A+ re-grade PR B) ([#667](https://github.com/jeromefaria/jeromefaria.github.io/pull/667))
 - **a11y:** Cover /cosmos and newsletter in axe + e2e (A+ re-grade PR A) ([#666](https://github.com/jeromefaria/jeromefaria.github.io/pull/666))
 - **newsletter:** Add the Cosmos release issue ([#664](https://github.com/jeromefaria/jeromefaria.github.io/pull/664))
 - Release, visualiser, essay, and newsletter ([#662](https://github.com/jeromefaria/jeromefaria.github.io/pull/662))
