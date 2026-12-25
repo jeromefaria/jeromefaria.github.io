@@ -23,6 +23,9 @@ export const prefixDrift = (englishOnlyByPrefix, sourcePrefixes) => ({
   stale: [...sourcePrefixes].filter(prefix => !englishOnlyByPrefix.has(prefix)),
 });
 
+export const previewArtifacts = emitted =>
+  [...emitted].filter(route => route.startsWith('/newsletter-preview-'));
+
 export const routeGaps = ({ sources, englishOnlyByPrefix, emitted, i18nEnabled }) => {
   const missing = [];
   const orphanedPt = [];
@@ -93,9 +96,10 @@ const main = async () => {
   const i18nEnabled = existsSync(join(DIST, 'pt'));
 
   const { missing, orphanedPt } = routeGaps({ sources, englishOnlyByPrefix, emitted, i18nEnabled });
+  const leaked = previewArtifacts(emitted);
 
-  if (missing.length === 0 && orphanedPt.length === 0) {
-    console.log(`✓ Prerendered routes: ${expectedCount} detail route(s) across ${sources.length} types all present, no englishOnly /pt orphans.`);
+  if (missing.length === 0 && orphanedPt.length === 0 && leaked.length === 0) {
+    console.log(`✓ Prerendered routes: ${expectedCount} detail route(s) across ${sources.length} types all present, no englishOnly /pt orphans, no preview artifacts.`);
     process.exit(0);
   }
 
@@ -107,7 +111,12 @@ const main = async () => {
     console.error('✖ /pt page(s) prerendered for an englishOnly route (router englishOnly meta and vite.config includedRoutes disagree):');
     for (const route of orphanedPt) console.error(`  ${route}`);
   }
-  console.error('\nEvery works/live/writing/newsletter detail page the data defines must prerender, and englishOnly types must get no /pt mirror. Reconcile src/router englishOnly meta with vite.config includedRoutes.');
+  if (leaked.length > 0) {
+    console.error('✖ Private newsletter preview artifact(s) leaked into dist (a stray public/newsletter-preview-*.html must never deploy):');
+    for (const route of leaked) console.error(`  ${route}`);
+    console.error('  Previews render to the project root (gitignored); delete the copy under public/.');
+  }
+  console.error('\nEvery works/live/writing/newsletter detail page the data defines must prerender, englishOnly types must get no /pt mirror, and no preview artifact may ship. Reconcile src/router englishOnly meta with vite.config includedRoutes.');
   process.exit(1);
 };
 
