@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { MockGl } from '@/test-support/mockWebgl2';
 import { asWebGl2 as asGl, createMockGl } from '@/test-support/mockWebgl2';
@@ -58,6 +58,16 @@ describe('createCosmosRenderer', () => {
     expect(mock.deleteTexture).toHaveBeenCalledTimes(5);
     expect(mock.deleteFramebuffer).toHaveBeenCalledTimes(3);
     expect(mock.deleteVertexArray).toHaveBeenCalledTimes(1);
+  });
+
+  it('releases the WebGL context on dispose', () => {
+    const loseContext = vi.fn();
+    const losable = createMockGl();
+    losable.getExtension = vi.fn(() => ({ loseContext }));
+    const renderer = createCosmosRenderer(asGl(losable));
+    renderer.dispose();
+    expect(losable.getExtension).toHaveBeenCalledWith('WEBGL_lose_context');
+    expect(loseContext).toHaveBeenCalledTimes(1);
   });
 
   it('throws when a shader fails to compile', () => {
