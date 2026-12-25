@@ -4,7 +4,7 @@ import { checkA11y, gotoHydrated, MIN_TOUCH_TARGET_SIZE, WCAG_TAGS } from './hel
 
 const MAIN_CONTENT_SELECTOR = '#main-content';
 const SKIP_LINK_SELECTOR = 'a[href="#main-content"]';
-const PAGES = ['/', '/works', '/live', '/press', '/about', '/contact', '/privacy', '/works/2504', '/writing/orchestration'] as const;
+const PAGES = ['/', '/works', '/live', '/press', '/about', '/contact', '/privacy', '/works/2504', '/writing/orchestration', '/cosmos', '/newsletter', '/newsletter/straight-line'] as const;
 const LANDMARK_SELECTORS = ['header', 'main', 'footer'] as const;
 
 test.describe('Accessibility', () => {
