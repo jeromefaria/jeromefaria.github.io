@@ -189,7 +189,7 @@ if (release) {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: #0a0630;
+  background: $cosmos-void;
 }
 
 .cosmos__visual {
