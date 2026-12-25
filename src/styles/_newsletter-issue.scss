@@ -41,6 +41,10 @@
   &__prose {
     margin: 0;
 
+    a {
+      text-decoration: underline;
+    }
+
     p:first-child::before,
     p:last-child::after {
       display: block;
@@ -177,7 +181,6 @@
     font-size: $font-size-xs;
     color: var(--color-text-muted);
     text-align: right;
-    opacity: $opacity-60;
 
     a {
       color: inherit;
@@ -213,6 +216,10 @@
     font-size: $font-size-base;
     line-height: $line-height-relaxed;
     color: var(--color-text-secondary);
+
+    a {
+      text-decoration: underline;
+    }
   }
 
   &__quote {
