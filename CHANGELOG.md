@@ -7,6 +7,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Newsletter
 
+- **styles:** Enforce colour tokens via local stylelint rule (A+ re-grade — Styling) ([#669](https://github.com/jeromefaria/jeromefaria.github.io/pull/669))
 - **seo:** Newsletter issue JSON-LD + preview-artifact guard (A+ re-grade PR B) ([#667](https://github.com/jeromefaria/jeromefaria.github.io/pull/667))
 - **a11y:** Cover /cosmos and newsletter in axe + e2e (A+ re-grade PR A) ([#666](https://github.com/jeromefaria/jeromefaria.github.io/pull/666))
 - **newsletter:** Add the Cosmos release issue ([#664](https://github.com/jeromefaria/jeromefaria.github.io/pull/664))
