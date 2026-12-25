@@ -104,6 +104,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Chores
 
+- **toolchain:** Pin node floor to 24 and declare npm package manager ([#672](https://github.com/jeromefaria/jeromefaria.github.io/pull/672))
 - Enforcement ratchets — mobile LH + max-lines (A+ re-grade PR C) ([#668](https://github.com/jeromefaria/jeromefaria.github.io/pull/668))
 - **dependabot:** Ignore vite-ssg major bumps ([#648](https://github.com/jeromefaria/jeromefaria.github.io/pull/648))
 
