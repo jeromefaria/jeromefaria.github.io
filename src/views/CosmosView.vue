@@ -82,6 +82,9 @@ if (release) {
 <template>
   <NotFound v-if="!release" />
   <template v-else>
+    <h1 class="visually-hidden">
+      {{ releaseTitle }}
+    </h1>
     <div class="cosmos">
       <CosmosVisualiser
         class="cosmos__visual"
