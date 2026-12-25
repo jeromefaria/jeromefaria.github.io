@@ -6,7 +6,7 @@ import { pressQuotes } from '@/data/press';
 import { worksData } from '@/data/works';
 
 import { createLiveEventsSchema } from './liveSchema';
-import { createBlogPostingSchema, createBreadcrumbSchema, createContactPageSchema, createEssayBreadcrumbSchema, createPersonSchema, createPressPageSchema, createWebSiteSchema } from './pageSchemas';
+import { createBlogPostingSchema, createBreadcrumbSchema, createContactPageSchema, createEssayBreadcrumbSchema, createNewsletterBreadcrumbSchema, createNewsletterIssueSchema, createPersonSchema, createPressPageSchema, createWebSiteSchema } from './pageSchemas';
 import { createWorksPageSchema } from './worksSchema';
 
 describe('createBlogPostingSchema', () => {
@@ -23,6 +23,33 @@ describe('createBlogPostingSchema', () => {
     expect(schema.mainEntityOfPage).toBe(canonicalUrl);
     expect(schema.author.name).toBe(siteConfig.author.name);
     expect(schema.publisher['@type']).toBe('Person');
+  });
+});
+
+describe('createNewsletterIssueSchema', () => {
+  it('builds a BlogPosting from a newsletter issue and its canonical URL', () => {
+    const issue = { id: 'cosmos', date: '2026-12-23', subject: 'Cosmos — a record and a room', blocks: [] };
+    const canonicalUrl = 'https://jeromefaria.com/newsletter/cosmos';
+    const schema = createNewsletterIssueSchema(issue, canonicalUrl);
+
+    expect(schema['@type']).toBe('BlogPosting');
+    expect(schema.headline).toBe('Cosmos — a record and a room');
+    expect(schema.datePublished).toBe('2026-12-23');
+    expect(schema.url).toBe(canonicalUrl);
+    expect(schema.mainEntityOfPage).toBe(canonicalUrl);
+    expect(schema.author.name).toBe(siteConfig.author.name);
+  });
+});
+
+describe('createNewsletterBreadcrumbSchema', () => {
+  it('trails Home → Newsletter → the issue', () => {
+    const issue = { id: 'cosmos', date: '2026-12-23', subject: 'Cosmos — a record and a room', blocks: [] };
+    const canonicalUrl = 'https://jeromefaria.com/newsletter/cosmos';
+    const schema = createNewsletterBreadcrumbSchema(issue, canonicalUrl);
+
+    expect(schema['@type']).toBe('BreadcrumbList');
+    expect(schema.itemListElement.map(item => item.name)).toEqual([siteConfig.title, 'Newsletter', 'Cosmos — a record and a room']);
+    expect(schema.itemListElement.at(-1)?.item).toBe(canonicalUrl);
   });
 });
 

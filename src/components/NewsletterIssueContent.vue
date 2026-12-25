@@ -7,13 +7,20 @@ import { siteConfig } from '@/data/navigation';
 import type { NewsletterIssue } from '@/data/newsletter/types';
 import { formatLongDate } from '@/utils/formatters';
 import { resolveIssueBlocks } from '@/utils/newsletterBlocks';
+import { createNewsletterBreadcrumbSchema, createNewsletterIssueSchema } from '@/utils/pageSchemas';
 
 const props = defineProps<{ issue: NewsletterIssue }>();
+
+const canonicalUrl = `${siteConfig.url}/newsletter/${props.issue.id}`;
 
 const head = {
   title: `${props.issue.subject} — ${siteConfig.author.name}`,
   description: props.issue.subject,
   ogType: 'article',
+  schema: [
+    createNewsletterIssueSchema(props.issue, canonicalUrl),
+    createNewsletterBreadcrumbSchema(props.issue, canonicalUrl),
+  ],
 };
 
 const blocks = computed(() => resolveIssueBlocks(props.issue.blocks));
