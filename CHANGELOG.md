@@ -36,6 +36,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Content
 
+- **bio:** Fold Cosmos into the press and long bios (EN + PT) ([#670](https://github.com/jeromefaria/jeromefaria.github.io/pull/670))
 - Add the Cosmos Campolide 2026 live entry ([#645](https://github.com/jeromefaria/jeromefaria.github.io/pull/645))
 - Add Marie Dior mastering credit (via people registry) ([#644](https://github.com/jeromefaria/jeromefaria.github.io/pull/644))
 
