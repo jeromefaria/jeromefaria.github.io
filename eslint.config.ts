@@ -190,6 +190,13 @@ export default [
     rules: typeAwareRules,
   },
   {
+    files: ['src/**/*.ts'],
+    ignores: ['src/data/**', 'src/i18n/**', 'src/**/*.test.ts', 'src/test-support/**', 'src/test-setup.ts'],
+    rules: {
+      'max-lines': ['error', 400],
+    },
+  },
+  {
     files: ['src/**/*.vue'],
     languageOptions: {
       parser: vueParser,
