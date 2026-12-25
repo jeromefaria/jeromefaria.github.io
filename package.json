@@ -4,8 +4,9 @@
   "description": "Jerome Faria - Sound Artist & Composer",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
+  "packageManager": "npm@12.2.3",
   "scripts": {
     "dev": "VITE_I18N=true vite",
     "dev:http": "VITE_I18N=true VITE_DEV_HTTP=true vite",
