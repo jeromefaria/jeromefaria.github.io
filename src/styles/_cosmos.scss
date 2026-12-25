@@ -81,7 +81,7 @@ body:has(.cosmos) {
   z-index: $z-cosmos-control - 1;
   padding: $spacing-4 $spacing-4 calc(#{$touch-target-min} + #{$spacing-4} * 2 + env(safe-area-inset-bottom, 0px));
   pointer-events: none;
-  background: linear-gradient(to top, rgb(5 2 16 / 90%) 55%, rgb(5 2 16 / 0%));
+  background: linear-gradient(to top, rgba($cosmos-void, 0.9) 55%, rgba($cosmos-void, 0));
   opacity: 0;
   transform: translateY(14px);
   transition: opacity $transition-base, transform $transition-base;

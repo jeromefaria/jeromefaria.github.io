@@ -104,7 +104,7 @@
     left: 50%;
     width: 64px;
     height: 64px;
-    background-color: rgb(0 0 0 / 55%);
+    background-color: $overlay-scrim-strong;
     border-radius: $radius-circle;
     transform: translate(-50%, -50%);
 
@@ -115,7 +115,7 @@
       width: 0;
       height: 0;
       content: "";
-      border-color: transparent transparent transparent #fff;
+      border-color: transparent transparent transparent var(--text-overlay);
       border-style: solid;
       border-width: 11px 0 11px 18px;
       transform: translate(-50%, -50%);
