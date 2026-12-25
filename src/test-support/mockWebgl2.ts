@@ -53,6 +53,7 @@ export const createMockGl = (options: MockGlOptions = {}) => {
     deleteTexture: vi.fn(),
     deleteFramebuffer: vi.fn(),
     deleteVertexArray: vi.fn(),
+    getExtension: vi.fn(() => ({ loseContext: vi.fn() })),
   };
 };
 

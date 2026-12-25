@@ -168,6 +168,7 @@ export const createCosmosRenderer = (gl: WebGL2RenderingContext): CosmosRenderer
       gl.deleteFramebuffer(target.framebuffer);
     }
     gl.deleteVertexArray(vertexArray);
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
   };
 
   return { uploadSeed, renderFrame, dispose };
