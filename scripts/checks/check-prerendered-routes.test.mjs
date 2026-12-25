@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { prefixDrift, routeGaps, routePrefixes } from './check-prerendered-routes.mjs';
+import { prefixDrift, previewArtifacts, routeGaps, routePrefixes } from './check-prerendered-routes.mjs';
 
 describe('routePrefixes', () => {
   it('maps each dynamic detail route to its englishOnly flag, ignoring static routes', () => {
@@ -78,5 +78,16 @@ describe('routeGaps', () => {
     });
 
     expect(result).toEqual({ missing: [], orphanedPt: [] });
+  });
+});
+
+describe('previewArtifacts', () => {
+  it('flags private newsletter preview pages that leaked into dist', () => {
+    const emitted = new Set(['/newsletter', '/newsletter/cosmos', '/newsletter-preview-invitation']);
+    expect(previewArtifacts(emitted)).toEqual(['/newsletter-preview-invitation']);
+  });
+
+  it('passes a clean dist with no preview artifacts', () => {
+    expect(previewArtifacts(new Set(['/newsletter', '/newsletter/cosmos']))).toEqual([]);
   });
 });

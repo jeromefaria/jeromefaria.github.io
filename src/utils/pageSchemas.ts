@@ -1,4 +1,5 @@
 import { siteConfig, social } from '@/data/navigation';
+import type { NewsletterIssue } from '@/data/newsletter/types';
 import { pressQuotes } from '@/data/press';
 import { localize } from '@/i18n/localized';
 import { BCP47_LOCALE, DEFAULT_LOCALE, type Locale } from '@/i18n/messages';
@@ -58,16 +59,23 @@ export const createEssayBreadcrumbSchema = (essay: Essay, canonicalUrl: string):
     { name: essay.title, url: canonicalUrl },
   ]);
 
-export const createBlogPostingSchema = (essay: Essay, canonicalUrl: string): SchemaBlogPosting => {
+interface BlogPostingInput {
+  headline: string;
+  description: string;
+  date: string;
+  canonicalUrl: string;
+}
+
+const createBlogPosting = ({ headline, description, date, canonicalUrl }: BlogPostingInput): SchemaBlogPosting => {
   const person = { '@type': 'Person' as const, name: siteConfig.author.name, url: siteConfig.url };
 
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    headline: essay.title,
-    description: essay.description,
-    datePublished: essay.date,
-    dateModified: essay.date,
+    headline,
+    description,
+    datePublished: date,
+    dateModified: date,
     inLanguage: 'en',
     url: canonicalUrl,
     mainEntityOfPage: canonicalUrl,
@@ -75,6 +83,18 @@ export const createBlogPostingSchema = (essay: Essay, canonicalUrl: string): Sch
     publisher: person,
   };
 };
+
+export const createBlogPostingSchema = (essay: Essay, canonicalUrl: string): SchemaBlogPosting =>
+  createBlogPosting({ headline: essay.title, description: essay.description, date: essay.date, canonicalUrl });
+
+export const createNewsletterIssueSchema = (issue: NewsletterIssue, canonicalUrl: string): SchemaBlogPosting =>
+  createBlogPosting({ headline: issue.subject, description: issue.subject, date: issue.date, canonicalUrl });
+
+export const createNewsletterBreadcrumbSchema = (issue: NewsletterIssue, canonicalUrl: string): SchemaBreadcrumbList =>
+  createBreadcrumbSchema([
+    { name: 'Newsletter', url: `${siteConfig.url}/newsletter` },
+    { name: issue.subject, url: canonicalUrl },
+  ]);
 
 export const createPressPageSchema = (locale: Locale = DEFAULT_LOCALE): SchemaQuotationList => ({
   '@context': 'https://schema.org',
