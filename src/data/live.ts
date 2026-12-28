@@ -1,5 +1,6 @@
 import type { LiveData, LiveEvent, LiveYearSection, RawLiveEvent } from '@/types/live';
 
+import { isoYear } from '../utils/releaseDate.ts';
 import { earlyEvents } from './live/early.ts';
 import { midEvents } from './live/mid.ts';
 import { recentEvents } from './live/recent.ts';
@@ -13,7 +14,7 @@ const groupEventsByYear = (events: LiveEvent[]): LiveData => {
   const byYear: Record<string, LiveYearSection> = {};
 
   for (const event of events) {
-    const year = event.date.slice(0, 4);
+    const year = isoYear(event.date);
     const section = byYear[year] ?? { title: year, id: year, items: [] };
     section.items.push(event);
     byYear[year] = section;

@@ -5,6 +5,7 @@ import { DEFAULT_LOCALE, type Locale } from '@/i18n/messages';
 import { ptContract, type PtGrammar } from '@/i18n/ptGrammar';
 import type { EventVenue, LiveAltLocation, LiveEvent } from '@/types/live';
 import { foldDiacritics } from '@/utils/diacritics';
+import { isoYear } from '@/utils/releaseDate';
 
 const PERFORMER = 'Jerome Faria';
 
@@ -87,7 +88,7 @@ const subjectFor = (event: LiveEvent, locale: Locale, titleLabel: string, altLoc
 
 const tailFor = (event: LiveEvent, locale: Locale, venueLabel?: string): string => {
   const place = localizePlace(event.venue.city ?? event.venue.country, locale);
-  const year = event.date.slice(0, 4);
+  const year = isoYear(event.date);
   const prefix = venueLabel ? `${venueLabel}, ` : '';
 
   return `, ${prefix}${place}, ${year}`;

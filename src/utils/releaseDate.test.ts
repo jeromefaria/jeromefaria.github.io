@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { releaseYear, releaseYearString } from './releaseDate';
+import { isoYear, releaseYear, releaseYearString } from './releaseDate';
+
+describe('isoYear', () => {
+  it('returns the leading four characters of an ISO date', () => {
+    expect(isoYear('2009')).toBe('2009');
+    expect(isoYear('2009-03')).toBe('2009');
+    expect(isoYear('2027-02-14')).toBe('2027');
+  });
+});
 
 describe('releaseYear', () => {
   it('parses the leading four digits as a number', () => {
