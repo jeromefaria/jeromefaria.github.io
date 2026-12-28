@@ -9,7 +9,7 @@ import type { LiveEvent } from '@/types/live';
 import type { Release } from '@/types/works';
 import { foldDiacritics } from '@/utils/diacritics';
 import { resolveCredit } from '@/utils/people';
-import { releaseYear } from '@/utils/releaseDate';
+import { isoYear, releaseYear } from '@/utils/releaseDate';
 import { venueCompactLabel } from '@/utils/venueFormat';
 
 const findById = <T extends { id: string }>(items: T[], id: string): T => {
@@ -54,7 +54,7 @@ export const epkDossierHref = (locale: Locale = DEFAULT_LOCALE): string => `/epk
 
 export const toLiveHighlight = (event: LiveEvent, locale: Locale = DEFAULT_LOCALE): EpkLiveHighlight => ({
   id: event.id,
-  year: event.date.slice(0, 4),
+  year: isoYear(event.date),
   title: localize(event.title, locale),
   location: venueCompactLabel(event.venue, locale),
 });

@@ -18,7 +18,7 @@ import { epkPdfHref, epkRiderHref, epkZipHref } from '@/utils/epk';
 import { openInNewTab } from '@/utils/openInNewTab';
 import { resolveEditionLabel } from '@/utils/orgs';
 import { resolveCredit } from '@/utils/people';
-import { releaseYearString } from '@/utils/releaseDate';
+import { isoYear, releaseYearString } from '@/utils/releaseDate';
 import { canPlayRelease, playReleaseAt } from '@/utils/releasePermalink';
 import { creditNames, plainCredits } from '@/utils/renderCredits';
 import { stripHtml } from '@/utils/stripHtml';
@@ -192,7 +192,7 @@ const liveCommands = (locale: Locale): Command[] =>
       event.venue.name ?? '',
       event.venue.city ?? '',
       event.venue.country,
-      event.date.slice(0, 4),
+      isoYear(event.date),
       SETUP_KEYWORDS[locale][event.setup.kind],
       ...eventTypeKeywords(event, locale),
       ...eventFormatKeywords(event, locale),
