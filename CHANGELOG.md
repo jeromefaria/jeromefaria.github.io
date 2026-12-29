@@ -109,6 +109,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Chores
 
+- **epk:** Add Cosmos to selected works, retire 17:14 ([#683](https://github.com/jeromefaria/jeromefaria.github.io/pull/683))
 - **ts:** Raise lib/target floor to ES2022 ([#679](https://github.com/jeromefaria/jeromefaria.github.io/pull/679))
 - **toolchain:** Pin node floor to 24 and declare npm package manager ([#672](https://github.com/jeromefaria/jeromefaria.github.io/pull/672))
 - Enforcement ratchets — mobile LH + max-lines (A+ re-grade PR C) ([#668](https://github.com/jeromefaria/jeromefaria.github.io/pull/668))
