@@ -49,6 +49,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Refactors
 
+- **cosmos:** Throw on failed WebGL allocation instead of casting ([#681](https://github.com/jeromefaria/jeromefaria.github.io/pull/681))
 - **utils:** Share an isoYear helper across event date sites ([#674](https://github.com/jeromefaria/jeromefaria.github.io/pull/674))
 - **generate:** Testable PDF builders + shared run-as-main guard ([#612](https://github.com/jeromefaria/jeromefaria.github.io/pull/612))
 
