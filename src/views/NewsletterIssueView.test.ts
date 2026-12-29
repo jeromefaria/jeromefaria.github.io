@@ -75,7 +75,7 @@ describe('NewsletterIssueView', () => {
     expect(figures.length).toBe(5);
     expect(wrapper.find('.newsletter-issue__figure a[href="https://example.com"]').exists()).toBe(true);
     expect(wrapper.text()).toContain('A caption');
-    expect(figures[0].find('.newsletter-issue__label').text()).toBe('Look');
+    expect(figures[0]!.find('.newsletter-issue__label').text()).toBe('Look');
   });
 
   it('resolves only existing refs into features (unresolved refs are dropped)', async () => {
@@ -102,10 +102,10 @@ describe('NewsletterIssueView', () => {
     const quotes = wrapper.findAll('.newsletter-issue__quote');
 
     expect(quotes.length).toBe(2);
-    expect(quotes[0].get('p').html()).toContain('A <em>fine</em> record.');
-    expect(quotes[0].get('a[href="https://thewire.co.uk/x"]').text()).toContain('The Wire');
-    expect(quotes[1].find('a').exists()).toBe(false);
-    expect(quotes[1].get('strong').text()).toBe('Anon');
+    expect(quotes[0]!.get('p').html()).toContain('A <em>fine</em> record.');
+    expect(quotes[0]!.get('a[href="https://thewire.co.uk/x"]').text()).toContain('The Wire');
+    expect(quotes[1]!.find('a').exists()).toBe(false);
+    expect(quotes[1]!.get('strong').text()).toBe('Anon');
   });
 
   it('plays an embeddable video inline on click and links out for the rest', async () => {

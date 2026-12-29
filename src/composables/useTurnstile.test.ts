@@ -36,7 +36,7 @@ const makeApi = (mode: 'ok' | 'error' | 'expired' = 'ok') => {
 };
 
 const installApi = (api: ReturnType<typeof makeApi>): void => {
-  window.turnstile = api as unknown as typeof window.turnstile;
+  window.turnstile = api as unknown as NonNullable<typeof window.turnstile>;
 };
 
 const mountWith = () =>
@@ -64,8 +64,8 @@ describe('useTurnstile', () => {
   });
 
   afterEach(() => {
-    window.turnstile = undefined;
-    (window as TestWindow).onloadTurnstileCallback = undefined;
+    delete window.turnstile;
+    delete (window as TestWindow).onloadTurnstileCallback;
     vi.restoreAllMocks();
   });
 

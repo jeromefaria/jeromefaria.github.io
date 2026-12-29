@@ -231,7 +231,7 @@ describe('ReleaseItem', () => {
 
     const wrapper = mountRelease(release);
     expect(wrapper.findAll('.track-play')).toHaveLength(3);
-    await wrapper.findAll('.track-play')[1].trigger('click');
+    await wrapper.findAll('.track-play')[1]!.trigger('click');
   });
 
   it('toggles playback when the already-playing track is clicked', async () => {
@@ -243,9 +243,9 @@ describe('ReleaseItem', () => {
     };
 
     const wrapper = mountRelease(release);
-    await wrapper.findAll('.track-play')[0].trigger('click');
+    await wrapper.findAll('.track-play')[0]!.trigger('click');
     await flushPromises();
-    await wrapper.findAll('.track-play')[0].trigger('click');
+    await wrapper.findAll('.track-play')[0]!.trigger('click');
     expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
   });
 
@@ -267,7 +267,7 @@ describe('ReleaseItem', () => {
   it('seeks to a movement offset and highlights the one under the playhead', async () => {
     const wrapper = mountRelease(chaptered);
 
-    await wrapper.findAll('.track-play')[2].trigger('click');
+    await wrapper.findAll('.track-play')[2]!.trigger('click');
     await flushPromises();
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalled();
 
@@ -276,7 +276,7 @@ describe('ReleaseItem', () => {
     element.dispatchEvent(new Event('timeupdate'));
     await flushPromises();
 
-    expect(wrapper.findAll('ol li')[2].classes()).toContain('track--playing');
+    expect(wrapper.findAll('ol li')[2]!.classes()).toContain('track--playing');
   });
 
   it('points the album title at its shareable permalink', () => {
@@ -295,7 +295,7 @@ describe('ReleaseItem', () => {
       '/works/2504?t=1292',
     ]);
 
-    await links[3].trigger('click');
+    await links[3]!.trigger('click');
     await flushPromises();
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalled();
   });
@@ -326,7 +326,7 @@ describe('ReleaseItem', () => {
       '/works/1714?track=3',
     ]);
 
-    await links[1].trigger('click');
+    await links[1]!.trigger('click');
     await flushPromises();
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalled();
   });
@@ -338,7 +338,7 @@ describe('ReleaseItem', () => {
       meta: { kind: 'music', mediums: ['Digital'], editions: [], released: '2009' },
       coverImage: '/images/glitch.jpg',
       externalUrl: 'https://example.com/glitch',
-      description: 'A book.',
+      description: { en: 'A book.', pt: 'Um livro.' },
       credits: 'Editors.',
       images: [
         { src: '/images/publications/glitch-spread-01.jpg', alt: 'Spread 1' },
@@ -352,7 +352,7 @@ describe('ReleaseItem', () => {
 
     expect(request.index).toBe(0);
     expect(request.items).toHaveLength(2);
-    expect(request.items[0].src).toBe('/images/publications/glitch-spread-01.jpg');
+    expect(request.items[0]!.src).toBe('/images/publications/glitch-spread-01.jpg');
   });
 
   it('emits open-lightbox with converted videos from the video button', async () => {
@@ -375,7 +375,7 @@ describe('ReleaseItem', () => {
     expect(button.text()).toBe('Video');
 
     await button.trigger('click');
-    const request = wrapper.emitted('open-lightbox')?.[0]?.[0] as { items: Array<Record<string, unknown>>; index: number };
+    const request = wrapper.emitted('open-lightbox')?.[0]?.[0] as unknown as { items: Array<Record<string, unknown>>; index: number };
 
     expect(request.index).toBe(0);
     expect(request.items).toHaveLength(1);
@@ -423,7 +423,7 @@ describe('ReleaseItem', () => {
       meta: { kind: 'music', mediums: ['Digital'], editions: [], released: '2009' },
       coverImage: '/images/glitch.jpg',
       externalUrl: 'https://example.com/glitch',
-      description: 'A book.',
+      description: { en: 'A book.', pt: 'Um livro.' },
       credits: 'Editors.',
       images: [{ src: '/images/publications/glitch-spread-01.jpg', alt: 'Spread 1' }],
       videos: [
@@ -435,8 +435,8 @@ describe('ReleaseItem', () => {
     const buttons = wrapper.findAll('.media-links button');
 
     expect(buttons).toHaveLength(2);
-    expect(buttons[0].text()).toBe('Gallery');
-    expect(buttons[1].text()).toBe('Videos');
+    expect(buttons[0]!.text()).toBe('Gallery');
+    expect(buttons[1]!.text()).toBe('Videos');
     expect(wrapper.get('.media-links').text()).toContain('|');
   });
 

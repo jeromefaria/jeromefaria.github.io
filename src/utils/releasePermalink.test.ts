@@ -16,7 +16,7 @@ const withCover: Release = {
   title: 'X',
   meta: { kind: 'music', mediums: ['Digital'], editions: [], released: '2020' },
   coverImage: '/images/x.jpg',
-  description: 'A <a href="#">linked</a> note.',
+  description: { en: 'A <a href="#">linked</a> note.', pt: 'A <a href="#">linked</a> note.' },
 };
 
 const noCover: Release = {

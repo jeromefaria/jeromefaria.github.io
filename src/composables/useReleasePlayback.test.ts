@@ -1,13 +1,13 @@
 import { flushPromises } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { Release } from '@/types';
+import type { Release, ReleaseMeta } from '@/types';
 
 import { audioPlayerEnabled } from './useFeatureFlags';
 import { stop } from './usePlayer';
 import { useReleasePlayback } from './useReleasePlayback';
 
-const music = { kind: 'music', mediums: ['Digital'], editions: [{ label: { text: 'BRØQN' } }], released: '2010' } as const;
+const music: ReleaseMeta = { kind: 'music', mediums: ['Digital'], editions: [{ label: { text: 'BRØQN' } }], released: '2010' };
 
 const aligned: Release = {
   id: '1714',

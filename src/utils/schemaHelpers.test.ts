@@ -205,7 +205,7 @@ describe('createItemListSchema', () => {
     expect(list['@context']).toBe('https://schema.org');
     expect(list.numberOfItems).toBe(2);
     expect(list.itemListElement.map(entry => entry.position)).toEqual([1, 2]);
-    expect(list.itemListElement[0].item).toBe(events[0]);
+    expect(list.itemListElement[0]!.item).toBe(events[0]!);
   });
 
   it('handles an empty list', () => {

@@ -193,7 +193,7 @@ describe('createPressPageSchema', () => {
       expect(element.position).toBe(index + 1);
       expect(element.item['@type']).toBe('Quotation');
       expect(element.item.text.length).toBeGreaterThan(0);
-      expect(element.item.author).toEqual({ '@type': 'Organization', name: pressQuotes[index].source });
+      expect(element.item.author).toEqual({ '@type': 'Organization', name: pressQuotes[index]!.source });
       expect(element.item.about).toEqual({ '@type': 'Person', name: siteConfig.author.name, url: siteConfig.url });
     });
   });
@@ -205,16 +205,16 @@ describe('createPressPageSchema', () => {
 
     expect(withUrl).toBeGreaterThanOrEqual(0);
     expect(withoutUrl).toBeGreaterThanOrEqual(0);
-    expect(schema.itemListElement[withUrl].item.citation).toBe(pressQuotes[withUrl].url);
-    expect(schema.itemListElement[withoutUrl].item).not.toHaveProperty('citation');
+    expect(schema.itemListElement[withUrl]!.item.citation).toBe(pressQuotes[withUrl]!.url);
+    expect(schema.itemListElement[withoutUrl]!.item).not.toHaveProperty('citation');
   });
 
   it('strips markup from the quote and localizes it', () => {
     const quietus = pressQuotes.findIndex(quote => quote.id === 'quietus-madeiradig');
     expect(quietus).toBeGreaterThanOrEqual(0);
 
-    const en = createPressPageSchema('en').itemListElement[quietus].item.text;
-    const pt = createPressPageSchema('pt').itemListElement[quietus].item.text;
+    const en = createPressPageSchema('en').itemListElement[quietus]!.item.text;
+    const pt = createPressPageSchema('pt').itemListElement[quietus]!.item.text;
 
     expect(en).not.toContain('<em>');
     expect(pt).not.toBe(en);

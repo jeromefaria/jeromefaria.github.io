@@ -328,7 +328,7 @@ describe('useLightbox', () => {
 
 describe('useLightbox history integration', () => {
   const source = { id: 'madeiradig-2011', kind: 'photo' as const };
-  const popState = (): void => window.dispatchEvent(new PopStateEvent('popstate'));
+  const popState = (): void => { window.dispatchEvent(new PopStateEvent('popstate')); };
 
   afterEach(() => {
     window.history.replaceState(null, '', window.location.pathname);

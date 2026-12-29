@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
 import { type Component, defineComponent } from 'vue';
 
 import { useSwipeDismiss } from './useSwipeDismiss';
@@ -27,11 +27,11 @@ function createTouchEvent(type: 'touchstart' | 'touchend', clientX: number, clie
 }
 
 describe('useSwipeDismiss', () => {
-  let onDismiss: ReturnType<typeof vi.fn>;
+  let onDismiss: Mock<() => void>;
   let dateNowSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
-    onDismiss = vi.fn();
+    onDismiss = vi.fn<() => void>();
     dateNowSpy = vi.spyOn(Date, 'now');
   });
 

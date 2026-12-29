@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { bios } from './bios';
 
 const hrefs = (html: string): string[] =>
-  [...html.matchAll(/href="([^"]+)"/g)].map(match => match[1]).sort();
+  [...html.matchAll(/href="([^"]+)"/g)].map(match => match[1]!).sort();
 
 describe('bios link integrity', () => {
   const blocks = [

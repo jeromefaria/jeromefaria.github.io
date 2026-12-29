@@ -30,7 +30,7 @@ describe('toLiveHighlight', () => {
       title: 'MADEIRADIG',
       date: '2011-12-02',
       venue: { name: 'Estalagem da Ponta do Sol', city: 'Ponta do Sol', country: 'Portugal' },
-      performance: { kind: 'solo' },
+      setup: { kind: 'solo' },
     });
 
     expect(highlight).toEqual({ id: 'x', year: '2011', title: 'MADEIRADIG', location: 'Estalagem da Ponta do Sol, Ponta do Sol' });

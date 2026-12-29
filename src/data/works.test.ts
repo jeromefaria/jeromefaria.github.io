@@ -28,7 +28,7 @@ describe('worksData', () => {
   it('lists every section newest first', () => {
     for (const section of Object.values(worksData)) {
       const years = section.items.map(item => releaseYear(item.meta.released));
-      expect(years, section.title).toEqual([...years].sort((first, second) => second - first));
+      expect(years, section.title.en).toEqual([...years].sort((first, second) => second - first));
     }
   });
 

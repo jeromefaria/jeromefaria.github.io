@@ -28,7 +28,7 @@ describe('useFocusTrap', () => {
   it('wraps Tab from the last focusable to the first', () => {
     const { dialog, buttons } = makeDialog(3);
     const { onKeydown } = useFocusTrap(shallowRef(dialog));
-    buttons[2].focus();
+    buttons[2]!.focus();
 
     const event = tab();
     onKeydown(event);
@@ -40,7 +40,7 @@ describe('useFocusTrap', () => {
   it('wraps Shift+Tab from the first focusable to the last', () => {
     const { dialog, buttons } = makeDialog(3);
     const { onKeydown } = useFocusTrap(shallowRef(dialog));
-    buttons[0].focus();
+    buttons[0]!.focus();
 
     const event = tab(true);
     onKeydown(event);
@@ -52,7 +52,7 @@ describe('useFocusTrap', () => {
   it('leaves a non-boundary Tab to the browser', () => {
     const { dialog, buttons } = makeDialog(3);
     const { onKeydown } = useFocusTrap(shallowRef(dialog));
-    buttons[1].focus();
+    buttons[1]!.focus();
 
     const event = tab();
     onKeydown(event);
@@ -90,7 +90,7 @@ describe('useFocusTrap', () => {
     dialog.appendChild(inertSection);
 
     const { onKeydown } = useFocusTrap(shallowRef(dialog));
-    buttons[1].focus();
+    buttons[1]!.focus();
 
     const event = tab();
     onKeydown(event);

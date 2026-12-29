@@ -51,24 +51,24 @@ describe('EpkView', () => {
     const items = wrapper.findAll('.epk__roster-item');
 
     expect(items).toHaveLength(1);
-    expect(items[0].find('a').exists()).toBe(false);
-    expect(items[0].text()).toContain('Unlinked Act');
+    expect(items[0]!.find('a').exists()).toBe(false);
+    expect(items[0]!.text()).toContain('Unlinked Act');
   });
 
   it('lists a row for each resolved live and work highlight', async () => {
     const wrapper = await mountView(EpkView);
     const lists = wrapper.findAll('.epk__list');
 
-    expect(lists[0].findAll('.epk__list-item')).toHaveLength(epk.liveHighlights.length);
-    expect(lists[1].findAll('.epk__list-item')).toHaveLength(epk.workHighlights.length);
+    expect(lists[0]!.findAll('.epk__list-item')).toHaveLength(epk.liveHighlights.length);
+    expect(lists[1]!.findAll('.epk__list-item')).toHaveLength(epk.workHighlights.length);
   });
 
   it('deep-links each performance and work to its Live/Works entry', async () => {
     const wrapper = await mountView(EpkView);
     const lists = wrapper.findAll('.epk__list');
 
-    const liveHrefs = lists[0].findAll('a.epk__link').map(link => link.attributes('href'));
-    const workHrefs = lists[1].findAll('a.epk__link').map(link => link.attributes('href'));
+    const liveHrefs = lists[0]!.findAll('a.epk__link').map(link => link.attributes('href'));
+    const workHrefs = lists[1]!.findAll('a.epk__link').map(link => link.attributes('href'));
 
     expect(liveHrefs).toEqual(epk.liveHighlights.map(highlight => `/live#${highlight.id}`));
     expect(workHrefs).toEqual(epk.workHighlights.map(work => `/works#${work.id}`));
@@ -77,8 +77,8 @@ describe('EpkView', () => {
   it('renders the Portuguese bio and /pt-prefixed deep links on a pt route', async () => {
     const wrapper = await mountView(EpkView, '/pt/epk', { locale: 'pt' });
     const lists = wrapper.findAll('.epk__list');
-    const liveHrefs = lists[0].findAll('a.epk__link').map(link => link.attributes('href'));
-    const workHrefs = lists[1].findAll('a.epk__link').map(link => link.attributes('href'));
+    const liveHrefs = lists[0]!.findAll('a.epk__link').map(link => link.attributes('href'));
+    const workHrefs = lists[1]!.findAll('a.epk__link').map(link => link.attributes('href'));
 
     expect(wrapper.find('.prose').html()).toContain('artista sonoro português');
     expect(liveHrefs).toEqual(epk.liveHighlights.map(highlight => `/pt/live#${highlight.id}`));
@@ -131,10 +131,10 @@ describe('EpkView', () => {
 
     expect(wrapper.find('.epk__photo source[type="image/webp"]').attributes('srcset')).toBe('/uncredited-320.webp 320w');
 
-    expect(captions[0].text()).not.toContain('Photo:');
-    expect(captions[0].find('a[download]').exists()).toBe(true);
+    expect(captions[0]!.text()).not.toContain('Photo:');
+    expect(captions[0]!.find('a[download]').exists()).toBe(true);
 
-    expect(captions[1].find('a[target="_blank"]').exists()).toBe(false);
-    expect(captions[1].text()).toContain('Valentina Araújo');
+    expect(captions[1]!.find('a[target="_blank"]').exists()).toBe(false);
+    expect(captions[1]!.text()).toContain('Valentina Araújo');
   });
 });

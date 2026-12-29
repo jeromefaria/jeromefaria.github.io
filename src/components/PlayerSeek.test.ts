@@ -29,8 +29,8 @@ describe('PlayerSeek', () => {
     player.seek(50);
     const times = (await mounted()).findAll('.player-seek__time');
 
-    expect(times[0].text()).toBe('0:50');
-    expect(times[1].text()).toBe('1:40');
+    expect(times[0]!.text()).toBe('0:50');
+    expect(times[1]!.text()).toBe('1:40');
   });
 
   it('wires the slider to the current time and duration', async () => {

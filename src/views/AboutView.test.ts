@@ -46,7 +46,7 @@ describe('AboutView', () => {
     const wrapper = await mountView(AboutView, '/about');
     const figures = wrapper.findAll('.about-image-group__image');
     const targetIndex = 4;
-    const figure = figures[targetIndex];
+    const figure = figures[targetIndex]!;
     const expectedSrc = figure.get('img').attributes('src');
 
     await figure.trigger('click');

@@ -52,7 +52,7 @@ describe('useFooterHeight', () => {
     const footer = wrapper.find('footer').element as HTMLElement;
     footer.getBoundingClientRect = () => ({ height: 128 } as DOMRect);
 
-    MockResizeObserver.instances[0].trigger();
+    MockResizeObserver.instances[0]!.trigger();
 
     expect(document.documentElement.style.getPropertyValue('--footer-height')).toBe('128px');
   });
@@ -62,7 +62,7 @@ describe('useFooterHeight', () => {
 
     wrapper.unmount();
 
-    expect(MockResizeObserver.instances[0].disconnected).toBe(true);
+    expect(MockResizeObserver.instances[0]!.disconnected).toBe(true);
   });
 
   it('does nothing when the element ref never binds', () => {

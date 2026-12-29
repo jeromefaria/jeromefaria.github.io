@@ -5,7 +5,7 @@ import { hasDescription } from '@/types';
 import { worksData } from './works';
 
 const hrefs = (html: string): string[] =>
-  [...html.matchAll(/href="([^"]+)"/g)].map(match => match[1]).sort();
+  [...html.matchAll(/href="([^"]+)"/g)].map(match => match[1]!).sort();
 
 const described = Object.values(worksData)
   .flatMap(section => section.items)
