@@ -30,9 +30,12 @@ const applyToDocument = (): void => {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
 };
 
+const isThemeChoice = (value: string | null): value is ThemeChoice =>
+  value !== null && (CHOICES as readonly string[]).includes(value);
+
 const readStored = (): ThemeChoice => {
-  const stored = readStorage(STORAGE_KEY) as ThemeChoice;
-  return CHOICES.includes(stored) ? stored : 'dark';
+  const stored = readStorage(STORAGE_KEY);
+  return isThemeChoice(stored) ? stored : 'dark';
 };
 
 const persist = (value: ThemeChoice): void => {
