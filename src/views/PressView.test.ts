@@ -25,7 +25,7 @@ describe('PressView', () => {
     mount(PressView, { global: { plugins: [router, createHead()] }, attachTo: document.body });
     await nextTick();
 
-    await router.push({ hash: `#${pressQuotes[0].id}` });
+    await router.push({ hash: `#${pressQuotes[0]!.id}` });
     await nextTick();
 
     return scrollIntoView;

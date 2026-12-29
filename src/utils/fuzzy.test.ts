@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { fuzzyRank, type MatchSegment, matchSegments } from './fuzzy';
+import { type Fuzzable, fuzzyRank, type MatchSegment, matchSegments } from './fuzzy';
 
-const item = (title: string, keywords?: string[]) => ({ title, keywords });
+const item = (title: string, keywords?: string[]): Fuzzable => (keywords ? { title, keywords } : { title });
 
 describe('fuzzyRank', () => {
   it('returns the items unchanged for an empty query', () => {
@@ -17,12 +17,12 @@ describe('fuzzyRank', () => {
 
   it('ranks a word-start, contiguous match above a scattered one', () => {
     const results = fuzzyRank('so', [item('Discography of Solos'), item('Solo Works')]);
-    expect(results[0].title).toBe('Solo Works');
+    expect(results[0]!.title).toBe('Solo Works');
   });
 
   it('rewards contiguous runs over gaps', () => {
     const results = fuzzyRank('cont', [item('Contact'), item('Co-operative not tonight')]);
-    expect(results[0].title).toBe('Contact');
+    expect(results[0]!.title).toBe('Contact');
   });
 
   it('matches on keywords but ranks them below a title hit', () => {
@@ -69,7 +69,7 @@ describe('fuzzyRank', () => {
 
     const narrowed = fuzzyRank('madeiradig 2009', items);
     expect(narrowed).toHaveLength(1);
-    expect(narrowed[0].keywords).toEqual(['2009']);
+    expect(narrowed[0]!.keywords).toEqual(['2009']);
   });
 });
 

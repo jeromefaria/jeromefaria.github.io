@@ -20,16 +20,16 @@ describe('ResponsivePicture', () => {
     const sources = mountPicture({ sizes: '90vw' }).findAll('source');
 
     expect(sources).toHaveLength(2);
-    expect(sources[0].attributes('srcset')).toContain('contraplacado-320w.webp');
-    expect(sources[0].attributes('sizes')).toBe('90vw');
-    expect(sources[1].attributes('srcset')).toBe('/images/contraplacado.webp');
+    expect(sources[0]!.attributes('srcset')).toContain('contraplacado-320w.webp');
+    expect(sources[0]!.attributes('sizes')).toBe('90vw');
+    expect(sources[1]!.attributes('srcset')).toBe('/images/contraplacado.webp');
   });
 
   it('omits the responsive source for an image not in the manifest', () => {
     const sources = mountPicture({ src: '/images/not-generated.jpg' }).findAll('source');
 
     expect(sources).toHaveLength(1);
-    expect(sources[0].attributes('srcset')).toBe('/images/not-generated.webp');
+    expect(sources[0]!.attributes('srcset')).toBe('/images/not-generated.webp');
   });
 
   it('applies an inline image style', () => {

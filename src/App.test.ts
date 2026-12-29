@@ -72,7 +72,7 @@ describe('App', () => {
     const cues = wrapper.get('main a[href="https://external.example.com"]').findAll('.visually-hidden');
 
     expect(cues).toHaveLength(1);
-    expect(cues[0].text()).toContain('opens in a new tab');
+    expect(cues[0]!.text()).toContain('opens in a new tab');
   });
 
   it('does not add a cue to a link that already conveys new-tab via aria-label', async () => {

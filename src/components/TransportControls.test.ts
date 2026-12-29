@@ -37,9 +37,9 @@ describe('TransportControls', () => {
     const buttons = (await mounted()).findAll('.transport-controls__button');
 
     expect(buttons).toHaveLength(3);
-    expect(buttons[0].attributes('aria-label')).toBe('Previous track');
-    expect(buttons[1].attributes('aria-label')).toBe('Play');
-    expect(buttons[2].attributes('aria-label')).toBe('Next track');
+    expect(buttons[0]!.attributes('aria-label')).toBe('Previous track');
+    expect(buttons[1]!.attributes('aria-label')).toBe('Play');
+    expect(buttons[2]!.attributes('aria-label')).toBe('Next track');
   });
 
   it('labels the primary control Pause while playing', async () => {
@@ -47,13 +47,13 @@ describe('TransportControls', () => {
     await playing();
     const wrapper = await mounted();
 
-    expect(wrapper.findAll('.transport-controls__button')[1].attributes('aria-label')).toBe('Pause');
+    expect(wrapper.findAll('.transport-controls__button')[1]!.attributes('aria-label')).toBe('Pause');
   });
 
   it('shows only the spinner and marks itself busy while buffering', async () => {
     await player.play(TRACKS, 0);
     const wrapper = await mounted();
-    const primary = wrapper.findAll('.transport-controls__button')[1];
+    const primary = wrapper.findAll('.transport-controls__button')[1]!;
 
     expect(wrapper.find('.transport-controls__spinner').exists()).toBe(true);
     expect(primary.findAll('path')).toHaveLength(0);
@@ -68,7 +68,7 @@ describe('TransportControls', () => {
     await player.play(TRACKS, 0);
     await playing();
     const wrapper = await mounted();
-    const previous = wrapper.findAll('.transport-controls__button')[0];
+    const previous = wrapper.findAll('.transport-controls__button')[0]!;
 
     expect(previous.attributes('disabled')).toBeDefined();
 
@@ -82,7 +82,7 @@ describe('TransportControls', () => {
     await playing();
     const wrapper = await mounted();
 
-    expect(wrapper.findAll('.transport-controls__button')[2].attributes('disabled')).toBeDefined();
+    expect(wrapper.findAll('.transport-controls__button')[2]!.attributes('disabled')).toBeDefined();
   });
 
   it('drives playback and track changes on click', async () => {
@@ -91,10 +91,10 @@ describe('TransportControls', () => {
     const wrapper = await mounted();
     const buttons = wrapper.findAll('.transport-controls__button');
 
-    await buttons[1].trigger('click');
+    await buttons[1]!.trigger('click');
     expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
 
-    await buttons[2].trigger('click');
+    await buttons[2]!.trigger('click');
     await flushPromises();
     expect(player.usePlayer().currentTrack.value?.title).toBe('Two');
   });

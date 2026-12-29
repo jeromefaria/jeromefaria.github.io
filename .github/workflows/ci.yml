@@ -40,6 +40,9 @@ jobs:
       - name: Type check
         run: npm run type-check
 
+      - name: Type check tests
+        run: npm run type-check:test
+
       - name: Type check E2E specs
         run: npx tsc -p e2e/tsconfig.json --noEmit
 

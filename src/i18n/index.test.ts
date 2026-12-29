@@ -36,6 +36,7 @@ describe('localeFromMeta', () => {
   });
 
   it('defaults to en for an unknown locale value', () => {
+    // @ts-expect-error intentionally passing an unsupported locale to exercise the runtime fallback
     expect(localeFromMeta({ locale: 'xx' })).toBe('en');
   });
 });

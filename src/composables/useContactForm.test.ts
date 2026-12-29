@@ -48,7 +48,9 @@ function createTestComponent(): Component {
   });
 }
 
-const fillBaseFields = (vm: Record<string, Record<string, string>>): void => {
+type ContactFormVm = { formData: { name: string; email: string; message: string; inquiry: string } };
+
+const fillBaseFields = (vm: ContactFormVm): void => {
   vm.formData.name = 'John';
   vm.formData.email = 'test@example.com';
   vm.formData.message = 'Hello';
@@ -152,8 +154,9 @@ describe('useContactForm', () => {
 
   describe('handleSubmit', () => {
     const validFor = (wrapper: ReturnType<typeof mount>, type = 'booking'): void => {
-      wrapper.vm.formData.inquiry = type;
-      fillBaseFields(wrapper.vm);
+      const vm = wrapper.vm as unknown as ContactFormVm;
+      vm.formData.inquiry = type;
+      fillBaseFields(vm);
     };
 
     it('requests a token, posts a structured JSON payload, and shows success', async () => {

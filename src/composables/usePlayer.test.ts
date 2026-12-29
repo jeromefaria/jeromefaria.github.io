@@ -325,7 +325,7 @@ describe('usePlayer', () => {
 
     expect(session.metadata).toBeNull();
     expect(session.playbackState).toBe('none');
-    expect(handlers.play).toBeNull();
+    expect(handlers['play']).toBeNull();
     expect(setPositionState).toHaveBeenLastCalledWith();
     expect(media.getAttribute('src')).toBeNull();
     expect(document.body.contains(media)).toBe(false);
@@ -425,13 +425,13 @@ describe('usePlayer', () => {
     }).mediaSession;
     expect(metadata.init.artist).toBe('Some Remixer');
     expect(metadata.init.album).toBe('Test Album');
-    expect(metadata.init.artwork[0].src).toContain('cover.jpg');
+    expect(metadata.init.artwork[0]!.src).toContain('cover.jpg');
 
-    handlers.play();
-    handlers.pause();
-    handlers.nexttrack();
-    handlers.previoustrack();
-    handlers.seekto({ seekTime: 10 });
+    handlers['play']!();
+    handlers['pause']!();
+    handlers['nexttrack']!();
+    handlers['previoustrack']!();
+    handlers['seekto']!({ seekTime: 10 });
     expect(mod.usePlayer().currentTime.value).toBe(10);
 
     vi.unstubAllGlobals();
@@ -449,8 +449,8 @@ describe('usePlayer', () => {
     const { metadata } = (navigator as unknown as {
       mediaSession: { metadata: { init: { artwork: { src: string }[] } } };
     }).mediaSession;
-    expect(metadata.init.artwork[0].src).toContain('overlapse-01.jpg');
-    expect(metadata.init.artwork[0].src).not.toContain('cover.jpg');
+    expect(metadata.init.artwork[0]!.src).toContain('overlapse-01.jpg');
+    expect(metadata.init.artwork[0]!.src).not.toContain('cover.jpg');
 
     vi.unstubAllGlobals();
     delete (navigator as unknown as { mediaSession?: unknown }).mediaSession;

@@ -5,7 +5,7 @@ import { defineComponent } from 'vue';
 import { useScrollLock } from './useScrollLock';
 
 const mountWithScrollLock = () => {
-  let api: ReturnType<typeof useScrollLock> | null = null;
+  let api!: ReturnType<typeof useScrollLock>;
 
   const wrapper = mount(defineComponent({
     setup() {
@@ -14,7 +14,6 @@ const mountWithScrollLock = () => {
     },
   }));
 
-  if (!api) throw new Error('useScrollLock did not initialise');
   return { wrapper, api };
 };
 

@@ -6,18 +6,26 @@ import { siteConfig } from '@/data/navigation';
 
 import { usePageHead } from './usePageHead';
 
-const headConfig: Record<string, unknown>[] = [];
+type CapturedHead = {
+  htmlAttrs?: { lang: string };
+  title?: string;
+  meta?: MetaTag[];
+  link?: Array<{ rel: string; hreflang?: string; href: string }>;
+  script?: Array<{ type: string; innerHTML: string }>;
+};
 
-let lastHeadInput: Record<string, unknown> | (() => Record<string, unknown>) | undefined;
+const headConfig: CapturedHead[] = [];
+
+let lastHeadInput: CapturedHead | (() => CapturedHead) | undefined;
 
 vi.mock('@unhead/vue', () => ({
-  useHead: vi.fn((config: Record<string, unknown> | (() => Record<string, unknown>)) => {
+  useHead: vi.fn((config: CapturedHead | (() => CapturedHead)) => {
     lastHeadInput = config;
     headConfig.push(typeof config === 'function' ? config() : config);
   }),
 }));
 
-const mockRoute = reactive<{ path: string; meta?: { locale?: string; englishOnly?: boolean } }>({ path: '/test' });
+const mockRoute = reactive<{ path: string; meta?: { locale?: string; englishOnly?: boolean } | undefined }>({ path: '/test' });
 
 vi.mock('vue-router', () => ({
   useRoute: () => mockRoute,
@@ -43,12 +51,12 @@ function mountWithPageHead(options: Parameters<typeof usePageHead>[0]) {
   });
 
   mount(TestComponent);
-  return headConfig[0] as Record<string, unknown>;
+  return headConfig[0] as CapturedHead;
 }
 
 type MetaTag = { name?: string; property?: string; content: string };
 
-function getMeta(config: Record<string, unknown>, key: string): MetaTag | undefined {
+function getMeta(config: CapturedHead, key: string): MetaTag | undefined {
   return (config.meta as MetaTag[]).find(
     m => m.name === key || m.property === key,
   );
@@ -69,7 +77,7 @@ describe('usePageHead', () => {
       mountWithPageHead({ title: { en: 'Works', pt: 'Obras' }, description: { en: 'English', pt: 'Português' } });
 
       expect(typeof lastHeadInput).toBe('function');
-      const resolve = lastHeadInput as () => Record<string, unknown>;
+      const resolve = lastHeadInput as () => CapturedHead;
 
       const enHead = resolve();
       expect((enHead.htmlAttrs as { lang: string }).lang).toBe('en');
@@ -157,7 +165,7 @@ describe('usePageHead', () => {
   describe('hreflang alternates', () => {
     type AltLink = { rel: string; hreflang?: string; href: string };
 
-    const alternates = (config: Record<string, unknown>): AltLink[] =>
+    const alternates = (config: CapturedHead): AltLink[] =>
       (config.link as AltLink[]).filter(link => link.rel === 'alternate');
 
     it('omits alternates when i18n is disabled', () => {
@@ -209,7 +217,7 @@ describe('usePageHead', () => {
   });
 
   describe('og:locale', () => {
-    const ogLocales = (config: Record<string, unknown>): MetaTag[] =>
+    const ogLocales = (config: CapturedHead): MetaTag[] =>
       (config.meta as MetaTag[]).filter(m => m.property === 'og:locale' || m.property === 'og:locale:alternate');
 
     it('sets og:locale to en_GB for the default en route', () => {
@@ -314,8 +322,8 @@ describe('usePageHead', () => {
       const config = mountWithPageHead({ title: 'About', description: 'desc', schema });
       const scripts = config.script as Array<{ type: string; innerHTML: string }>;
       expect(scripts).toHaveLength(1);
-      expect(scripts[0].type).toBe('application/ld+json');
-      expect(JSON.parse(scripts[0].innerHTML)).toEqual(schema);
+      expect(scripts[0]!.type).toBe('application/ld+json');
+      expect(JSON.parse(scripts[0]!.innerHTML)).toEqual(schema);
     });
 
     it('emits one JSON-LD script per entry when schema is an array', () => {
@@ -325,16 +333,16 @@ describe('usePageHead', () => {
       const scripts = config.script as Array<{ type: string; innerHTML: string }>;
       expect(scripts).toHaveLength(2);
       expect(scripts.every(script => script.type === 'application/ld+json')).toBe(true);
-      expect(JSON.parse(scripts[0].innerHTML)).toEqual(website);
-      expect(JSON.parse(scripts[1].innerHTML)).toEqual(person);
+      expect(JSON.parse(scripts[0]!.innerHTML)).toEqual(website);
+      expect(JSON.parse(scripts[1]!.innerHTML)).toEqual(person);
     });
 
     it('escapes angle brackets in every emitted script', () => {
       const schema = { '@context': 'https://schema.org', '@type': 'Person', name: '</script><x>' };
       const config = mountWithPageHead({ title: 'About', description: 'desc', schema: [schema] });
       const scripts = config.script as Array<{ type: string; innerHTML: string }>;
-      expect(scripts[0].innerHTML).not.toContain('</script>');
-      expect(scripts[0].innerHTML).toContain('\\u003c');
+      expect(scripts[0]!.innerHTML).not.toContain('</script>');
+      expect(scripts[0]!.innerHTML).toContain('\\u003c');
     });
 
     it('does not add script tag when schema is null', () => {

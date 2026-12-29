@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
 import { type Component, defineComponent } from 'vue';
 
 import { useSwipeNavigation } from './useSwipeNavigation';
@@ -52,13 +52,13 @@ function createTouchEvent(type: 'touchstart' | 'touchend', clientX: number, clie
 }
 
 describe('useSwipeNavigation', () => {
-  let onSwipeLeft: ReturnType<typeof vi.fn>;
-  let onSwipeRight: ReturnType<typeof vi.fn>;
+  let onSwipeLeft: Mock<() => void>;
+  let onSwipeRight: Mock<() => void>;
   let dateNowSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
-    onSwipeLeft = vi.fn();
-    onSwipeRight = vi.fn();
+    onSwipeLeft = vi.fn<() => void>();
+    onSwipeRight = vi.fn<() => void>();
     dateNowSpy = vi.spyOn(Date, 'now');
     vi.clearAllMocks();
   });

@@ -56,8 +56,8 @@ describe('EventItem', () => {
       const anchors = description.findAll('a');
 
       expect(description.text()).toContain('Solo performance.');
-      expect(anchors[0].attributes('target')).toBe('_blank');
-      expect(anchors[0].attributes('rel')).toBe('noopener noreferrer');
+      expect(anchors[0]!.attributes('target')).toBe('_blank');
+      expect(anchors[0]!.attributes('rel')).toBe('noopener noreferrer');
       expect(description.text()).toContain('Pedro Roque');
     });
   });
@@ -246,8 +246,8 @@ describe('EventItem', () => {
       const buttons = wrapper.findAll('.media-links button');
 
       expect(buttons).toHaveLength(2);
-      expect(buttons[0].text()).toBe('Photo');
-      expect(buttons[1].text()).toBe('Videos');
+      expect(buttons[0]!.text()).toBe('Photo');
+      expect(buttons[1]!.text()).toBe('Videos');
       expect(wrapper.get('.media-links').text()).toContain('|');
     });
 
@@ -378,7 +378,7 @@ describe('EventItem', () => {
       const request = wrapper.emitted('open-lightbox')?.[0]?.[0] as { items: Array<{ src: string }>; index: number; source: unknown };
 
       expect(request.index).toBe(0);
-      expect(request.items[0].src).toBe('/images/live/a-001.jpg');
+      expect(request.items[0]!.src).toBe('/images/live/a-001.jpg');
       expect(request.source).toEqual({ id: 'fim-de-emissao-45', kind: 'photo' });
     });
 

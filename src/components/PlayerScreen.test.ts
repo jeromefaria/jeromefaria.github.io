@@ -1,7 +1,9 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const TRACKS = [
+import type { AudioTrack } from '@/types/audio';
+
+const TRACKS: AudioTrack[] = [
   { key: 'x/1.m4a', title: 'One', duration: 100, artist: 'Alpha' },
   { key: 'x/2.m4a', title: 'Two', duration: 200 },
 ];
@@ -46,12 +48,12 @@ describe('PlayerScreen', () => {
     expect(wrapper.findAll('.player-screen__queue-item')).toHaveLength(2);
     expect(wrapper.find('.player-screen__queue-item.is-current').text()).toContain('One');
     expect(wrapper.find('.player-screen__queue-item.is-current').attributes('aria-current')).toBe('true');
-    expect(wrapper.findAll('.player-screen__queue-item')[1].attributes('aria-current')).toBeUndefined();
+    expect(wrapper.findAll('.player-screen__queue-item')[1]!.attributes('aria-current')).toBeUndefined();
   });
 
   it('prefers per-track artwork over the release cover and falls back when a track has none', async () => {
     await player.play(
-      [{ key: 'x/1.m4a', title: 'One', duration: 100, artwork: '/images/tracks/a.jpg' }, TRACKS[1]],
+      [{ key: 'x/1.m4a', title: 'One', duration: 100, artwork: '/images/tracks/a.jpg' }, TRACKS[1]!],
       0,
       { album: 'The Album', artwork: '/cover.jpg' },
     );
@@ -60,7 +62,7 @@ describe('PlayerScreen', () => {
     expect(wrapper.find('.player-screen__art img').attributes('src')).toBe('/images/tracks/a.jpg');
     expect(wrapper.find('.player-screen__art source').attributes('srcset')).toBe('/images/tracks/a.webp');
 
-    await wrapper.findAll('.player-screen__queue-item')[1].trigger('click');
+    await wrapper.findAll('.player-screen__queue-item')[1]!.trigger('click');
     await flushPromises();
     expect(wrapper.find('.player-screen__art img').attributes('src')).toBe('/cover.jpg');
   });
@@ -76,7 +78,7 @@ describe('PlayerScreen', () => {
     await player.play(TRACKS, 0);
     const wrapper = await mounted();
 
-    await wrapper.findAll('.player-screen__queue-item')[1].trigger('click');
+    await wrapper.findAll('.player-screen__queue-item')[1]!.trigger('click');
     await flushPromises();
     expect(wrapper.find('.player-screen__title').text()).toBe('Two');
   });
@@ -86,19 +88,19 @@ describe('PlayerScreen', () => {
     const wrapper = await mounted();
     const buttons = wrapper.findAll('.transport-controls__button');
 
-    await buttons[2].trigger('click');
+    await buttons[2]!.trigger('click');
     await flushPromises();
     expect(wrapper.find('.player-screen__title').text()).toBe('Two');
 
-    await buttons[0].trigger('click');
+    await buttons[0]!.trigger('click');
     await flushPromises();
     expect(wrapper.find('.player-screen__title').text()).toBe('One');
 
     player.getMediaElement().dispatchEvent(new Event('playing'));
     await flushPromises();
-    expect(buttons[1].attributes('aria-label')).toBe('Pause');
+    expect(buttons[1]!.attributes('aria-label')).toBe('Pause');
 
-    await buttons[1].trigger('click');
+    await buttons[1]!.trigger('click');
     expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
   });
 
@@ -115,20 +117,20 @@ describe('PlayerScreen', () => {
     expect(wrapper.find('.player-screen__title').text()).toBe('Prólogo: Estado Novo');
     expect(wrapper.find('.player-screen__queue-item.is-current').text()).toContain('Prólogo');
 
-    await rows[1].trigger('click');
+    await rows[1]!.trigger('click');
     await flushPromises();
     expect(wrapper.find('.player-screen__title').text()).toBe('Fado: Estados Socialistas');
     expect(wrapper.find('.player-screen__queue-item.is-current').text()).toContain('Fado');
   });
 
   it('hides the queue and disables prev/next for a single-track context', async () => {
-    await player.play([TRACKS[0]], 0);
+    await player.play([TRACKS[0]!], 0);
     const wrapper = await mounted();
 
     expect(wrapper.find('.player-screen__queue').exists()).toBe(false);
     const buttons = wrapper.findAll('.transport-controls__button');
-    expect(buttons[0].attributes('disabled')).toBeDefined();
-    expect(buttons[2].attributes('disabled')).toBeDefined();
+    expect(buttons[0]!.attributes('disabled')).toBeDefined();
+    expect(buttons[2]!.attributes('disabled')).toBeDefined();
   });
 
   it('collapses via the button and via Escape', async () => {
@@ -198,7 +200,7 @@ describe('PlayerScreen', () => {
     const dialog = wrapper.get('.player-screen').element;
     const focusable = dialog.querySelectorAll<HTMLElement>(
       'a[href], button:not([disabled]), input:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])');
-    const first = focusable[0];
+    const first = focusable[0]!;
     const last = focusable[focusable.length - 1];
     first.focus();
 
@@ -261,7 +263,7 @@ describe('PlayerScreen', () => {
     await flushPromises();
 
     const controls = wrapper.findAll('.player-screen__immersive .transport-controls__button');
-    await controls[1].trigger('click');
+    await controls[1]!.trigger('click');
     expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
   });
 
@@ -278,7 +280,7 @@ describe('PlayerScreen', () => {
     expect(wrapper.find('.player-screen__immersive img').attributes('src')).toBe('/one.jpg');
 
     const controls = wrapper.findAll('.player-screen__immersive .transport-controls__button');
-    await controls[2].trigger('click');
+    await controls[2]!.trigger('click');
     await flushPromises();
     expect(wrapper.find('.player-screen__immersive img').attributes('src')).toBe('/two.jpg');
   });

@@ -42,7 +42,7 @@ describe('MediaLinks', () => {
     const buttons = mountLinks({ images: [image], videos: [video, video] }).findAll('button');
 
     expect(buttons).toHaveLength(2);
-    expect(buttons[1].text()).toBe('Videos');
+    expect(buttons[1]!.text()).toBe('Videos');
   });
 
   it('uses the singular video label for a single video', () => {

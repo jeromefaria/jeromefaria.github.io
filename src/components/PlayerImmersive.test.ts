@@ -1,5 +1,6 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { defineComponent, type PropType } from 'vue';
 
 import { IDLE_REVEAL_DELAY_MS } from '@/composables/useIdleReveal';
 
@@ -51,13 +52,13 @@ describe('PlayerImmersive', () => {
       attachTo: document.body,
       global: {
         stubs: {
-          CosmosVisualiser: {
-            props: ['timeSource'],
-            setup(props: { timeSource: () => number }) {
+          CosmosVisualiser: defineComponent({
+            props: { timeSource: { type: Function as PropType<() => number>, required: true } },
+            setup(props) {
               fieldTime = props.timeSource;
               return () => null;
             },
-          },
+          }),
         },
       },
     });

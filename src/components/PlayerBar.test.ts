@@ -38,7 +38,7 @@ describe('PlayerBar', () => {
     expect(wrapper.find('.player-bar__title').text()).toBe('One');
     expect(wrapper.findAll('.transport-controls__button')).toHaveLength(3);
     expect(wrapper.find('input[type="range"]').attributes('aria-label')).toContain('One');
-    expect(wrapper.findAll('.player-seek__time')[1].text()).toBe('1:40');
+    expect(wrapper.findAll('.player-seek__time')[1]!.text()).toBe('1:40');
   });
 
   it('prefixes a multi-track release with its title', async () => {
@@ -122,7 +122,7 @@ describe('PlayerBar', () => {
     player.getMediaElement().dispatchEvent(new Event('playing'));
     await flushPromises();
 
-    await wrapper.findAll('.transport-controls__button')[1].trigger('click');
+    await wrapper.findAll('.transport-controls__button')[1]!.trigger('click');
     expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
   });
 
@@ -130,7 +130,7 @@ describe('PlayerBar', () => {
     await player.play(TRACKS, 0);
     const wrapper = await mounted();
 
-    await wrapper.findAll('.transport-controls__button')[2].trigger('click');
+    await wrapper.findAll('.transport-controls__button')[2]!.trigger('click');
     await flushPromises();
     expect(wrapper.find('.player-bar__title').text()).toBe('Two');
   });
@@ -140,7 +140,7 @@ describe('PlayerBar', () => {
     const wrapper = await mounted();
 
     await wrapper.find('input[type="range"]').setValue(50);
-    expect(wrapper.findAll('.player-seek__time')[0].text()).toBe('0:50');
+    expect(wrapper.findAll('.player-seek__time')[0]!.text()).toBe('0:50');
   });
 
   it('disables previous at the queue head and next at the tail', async () => {
@@ -148,8 +148,8 @@ describe('PlayerBar', () => {
     const wrapper = await mounted();
     const [previous, , next] = wrapper.findAll('.transport-controls__button');
 
-    expect(next.attributes('disabled')).toBeDefined();
-    expect(previous.attributes('disabled')).toBeUndefined();
+    expect(next!.attributes('disabled')).toBeDefined();
+    expect(previous!.attributes('disabled')).toBeUndefined();
   });
 
   it('expands to the full view when the title is tapped', async () => {

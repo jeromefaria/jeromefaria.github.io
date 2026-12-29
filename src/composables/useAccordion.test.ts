@@ -58,7 +58,7 @@ function createMockElement(): HTMLElement {
 
 describe('useAccordion', () => {
   let replaceStateSpy: ReturnType<typeof vi.spyOn>;
-  let getElementByIdSpy: ReturnType<typeof vi.spyOn<Document, 'getElementById'>>;
+  let getElementByIdSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
     vi.useFakeTimers();
@@ -176,7 +176,7 @@ describe('useAccordion', () => {
   it('should find parent section for nested item when hash matches', async () => {
     const itemId = 'item-123';
     const findSectionForId = (id: string): string | null => {
-      if (id === itemId) return VALID_SECTIONS[1];
+      if (id === itemId) return VALID_SECTIONS[1]!;
       return null;
     };
 
@@ -254,7 +254,7 @@ describe('useAccordion', () => {
 
   it('should scroll to the nested item id when a hash resolves via its parent section', async () => {
     const itemId = 'nested-item-1';
-    const findSectionForId = (id: string): string | null => (id === itemId ? VALID_SECTIONS[1] : null);
+    const findSectionForId = (id: string): string | null => (id === itemId ? VALID_SECTIONS[1]! : null);
     mockRoute.hash = `#${itemId}`;
 
     mount(createTestComponent(INITIAL_SECTION, VALID_SECTIONS, findSectionForId));
@@ -322,7 +322,7 @@ describe('useAccordion', () => {
   it('should handle findSectionForId when provided', async () => {
     const itemId = 'item-collab-1';
     const findSectionForId = (id: string) => {
-      if (id === itemId) return VALID_SECTIONS[1];
+      if (id === itemId) return VALID_SECTIONS[1]!;
       return null;
     };
 

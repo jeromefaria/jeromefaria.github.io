@@ -5,7 +5,7 @@ import { buildEventDescription, linkEntities } from '@/utils/liveDescription';
 import { liveEvents } from './live';
 
 const markers = (text: string): string[] =>
-  [...text.matchAll(/\[\[([^\]]+)\]\]/g)].map(match => match[1]).sort();
+  [...text.matchAll(/\[\[([^\]]+)\]\]/g)].map(match => match[1]!).sort();
 
 const noted = liveEvents.filter((event): event is typeof event & { note: { en: string; pt: string } } =>
   Boolean(event.note));
