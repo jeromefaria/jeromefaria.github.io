@@ -63,6 +63,8 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Build & CI
 
+- **deps:** Bump the npm-minor-patch group across 1 directory with 11 updates ([#677](https://github.com/jeromefaria/jeromefaria.github.io/pull/677))
+- **deps-dev:** Bump the worker-minor-patch group across 1 directory with 2 updates ([#675](https://github.com/jeromefaria/jeromefaria.github.io/pull/675))
 - **deps:** Bump codecov/codecov-action ([#676](https://github.com/jeromefaria/jeromefaria.github.io/pull/676))
 - Enable Corepack so CI resolves the pinned npm ([#673](https://github.com/jeromefaria/jeromefaria.github.io/pull/673))
 - **deps:** Bump the npm-minor-patch group across 1 directory with 14 updates ([#660](https://github.com/jeromefaria/jeromefaria.github.io/pull/660))
