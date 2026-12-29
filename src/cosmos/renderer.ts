@@ -38,8 +38,11 @@ export const createCosmosRenderer = (gl: WebGL2RenderingContext): CosmosRenderer
     throw new Error(log ?? fallback);
   };
 
+  const orThrow = <T>(resource: T | null, what: string): T =>
+    resource ?? fail(null, `WebGL: failed to allocate ${what}`);
+
   const compileShader = (type: number, source: string): WebGLShader => {
-    const shader = gl.createShader(type) as WebGLShader;
+    const shader = orThrow(gl.createShader(type), 'shader');
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) fail(gl.getShaderInfoLog(shader), 'shader compile failed');
@@ -47,7 +50,7 @@ export const createCosmosRenderer = (gl: WebGL2RenderingContext): CosmosRenderer
   };
 
   const linkProgram = (fragmentSource: string): WebGLProgram => {
-    const program = gl.createProgram() as WebGLProgram;
+    const program = orThrow(gl.createProgram(), 'program');
     gl.attachShader(program, compileShader(gl.VERTEX_SHADER, VERTEX_SHADER));
     gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, fragmentSource));
     gl.linkProgram(program);
@@ -56,7 +59,7 @@ export const createCosmosRenderer = (gl: WebGL2RenderingContext): CosmosRenderer
   };
 
   const createDataTexture = (unit: number): WebGLTexture => {
-    const texture = gl.createTexture() as WebGLTexture;
+    const texture = orThrow(gl.createTexture(), 'texture');
     gl.activeTexture(gl.TEXTURE0 + unit);
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
@@ -73,7 +76,7 @@ export const createCosmosRenderer = (gl: WebGL2RenderingContext): CosmosRenderer
   };
 
   const createColorTarget = (linear: boolean): ColorTarget => {
-    const texture = gl.createTexture() as WebGLTexture;
+    const texture = orThrow(gl.createTexture(), 'texture');
     gl.activeTexture(gl.TEXTURE0 + SETUP_UNIT);
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, GEN_WIDTH, GEN_HEIGHT, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -82,7 +85,7 @@ export const createCosmosRenderer = (gl: WebGL2RenderingContext): CosmosRenderer
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    const framebuffer = gl.createFramebuffer() as WebGLFramebuffer;
+    const framebuffer = orThrow(gl.createFramebuffer(), 'framebuffer');
     gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
     return { texture, framebuffer };
@@ -93,7 +96,7 @@ export const createCosmosRenderer = (gl: WebGL2RenderingContext): CosmosRenderer
   const verticalBlurProgram = linkProgram(blurFragment(blurRadius, blurSigma, false));
   const upscaleProgram = linkProgram(UPSCALE_FRAGMENT);
 
-  const vertexArray = gl.createVertexArray() as WebGLVertexArrayObject;
+  const vertexArray = orThrow(gl.createVertexArray(), 'vertex array');
   const toneStaticTexture = createDataTexture(TONE_STATIC_UNIT);
   const toneFrameTexture = createDataTexture(TONE_FRAME_UNIT);
   const fieldTarget = createColorTarget(false);

@@ -18,7 +18,7 @@ export const createMockGl = (options: MockGlOptions = {}) => {
   };
   return {
     ...constants,
-    createShader: vi.fn(() => ({})),
+    createShader: vi.fn((): object | null => ({})),
     shaderSource: vi.fn(),
     compileShader: vi.fn(),
     getShaderParameter: vi.fn(() => shaderOk),

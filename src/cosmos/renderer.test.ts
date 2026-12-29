@@ -24,6 +24,11 @@ describe('createCosmosRenderer', () => {
     expect(mock.createFramebuffer).toHaveBeenCalledTimes(3);
   });
 
+  it('throws a descriptive error when the context cannot allocate a GL resource', () => {
+    mock.createShader.mockReturnValueOnce(null);
+    expect(() => createCosmosRenderer(asGl(mock))).toThrow('WebGL: failed to allocate shader');
+  });
+
   it('uploads the seed field constants and warp bands', () => {
     const renderer = createCosmosRenderer(asGl(mock));
     mock.texImage2D.mockClear();
