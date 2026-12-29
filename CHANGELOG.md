@@ -63,6 +63,7 @@ All notable changes since the Vue 3 rewrite. Versioned by CalVer (`YYYY.0M.patch
 
 ### Build & CI
 
+- **deps-dev:** Bump @fontsource/inter from 5.3.2 to 6.0.0 ([#678](https://github.com/jeromefaria/jeromefaria.github.io/pull/678))
 - **deps:** Bump the npm-minor-patch group across 1 directory with 11 updates ([#677](https://github.com/jeromefaria/jeromefaria.github.io/pull/677))
 - **deps-dev:** Bump the worker-minor-patch group across 1 directory with 2 updates ([#675](https://github.com/jeromefaria/jeromefaria.github.io/pull/675))
 - **deps:** Bump codecov/codecov-action ([#676](https://github.com/jeromefaria/jeromefaria.github.io/pull/676))
