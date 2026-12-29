@@ -37,7 +37,7 @@ export const epkManifest: EpkManifest = {
   longBio: 'press',
   pressQuoteIds: ['quietus-madeiradig', 'bodyspace-basinski', 'acloserlisten', 'paralelo33-alvanoto'],
   highlightLiveIds: ['aragao-funchal', 'madeiradig-2011', 'eme-2008', 'olhares-de-outono-2010', 'storung-2008', 'migractions-2011'],
-  highlightWorkIds: ['contraplacado', 'en-veille', '2504', { id: 'caligari-album', title: 'The Cabinet of Dr. Caligari' }, 'overlapse', '1714'],
+  highlightWorkIds: ['cosmos', 'contraplacado', 'en-veille', '2504', { id: 'caligari-album', title: 'The Cabinet of Dr. Caligari' }, 'overlapse'],
   sharedStages: [
     { name: 'Alva Noto', url: 'https://www.alvanoto.com/' },
     { name: 'Oneohtrix Point Never', url: 'https://pointnever.com/' },
